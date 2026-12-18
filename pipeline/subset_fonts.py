@@ -30,6 +30,7 @@ add('，。、；：？！“”‘’（）《》〈〉【】「」『』—…
 for i in range(0x20, 0x7f): chars.add(chr(i))
 # some common characters likely to appear dynamically in JS
 add('条共项第页全部正在验证中待已获实验支持难度低高低湿实验数据分析以主路径编者提议非原文尚无匹配请重置筛选搜索标题主题物种基因显示隐藏复制引用回到顶部上下一个返回')
+add('发现验证中数字加载正在全文索引')
 chars = ''.join(sorted(c for c in chars if c not in '\r\n\t'))
 print('unique non-ASCII chars:', sum(1 for c in chars if ord(c) > 0x7F))
 
@@ -62,18 +63,24 @@ def rename_font(path, family):
     f.save(path)
 
 out = []
-noto_src = os.path.join(FONTS, 'NotoSerifSC.ttf')
-lk_src = os.path.join(FONTS, 'LXGWWenKai-Regular.ttf')
-if os.path.exists(noto_src):
+# --- v3 redesign (DeepMind-Science-inspired system): a sans pair and a serif pair.
+#   UI / display: Noto Sans SC (wght 100-900)   ·  prose: Noto Serif SC (wght 200-900)
+noto_sans_src = os.path.join(FONTS, 'NotoSansSC.ttf')
+noto_serif_src = os.path.join(FONTS, 'NotoSerifSC.ttf')
+if os.path.exists(noto_sans_src):
+    dst = os.path.join(CJK, 'NotoSansSC-sub.woff2')
+    sz = do_subset(noto_sans_src, dst, 'Noto Sans SC')
+    print('NotoSansSC subset', round(sz/1024), 'KB')
+    out.append("@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:100 900;font-display:swap;src:url('./NotoSansSC-sub.woff2') format('woff2')}")
+if os.path.exists(noto_serif_src):
     dst = os.path.join(CJK, 'NotoSerifSC-sub.woff2')
-    sz = do_subset(noto_src, dst, 'Noto Serif SC')
+    sz = do_subset(noto_serif_src, dst, 'Noto Serif SC')
     print('NotoSerifSC subset', round(sz/1024), 'KB')
     out.append("@font-face{font-family:'Noto Serif SC';font-style:normal;font-weight:200 900;font-display:swap;src:url('./NotoSerifSC-sub.woff2') format('woff2')}")
-if os.path.exists(lk_src):
-    dst = os.path.join(CJK, 'LXGWWenKai-sub.woff2')
-    sz = do_subset(lk_src, dst, 'LXGW WenKai Lite')
-    print('LXGW WenKai subset', round(sz/1024), 'KB')
-    out.append("@font-face{font-family:'CJK Display';font-style:normal;font-weight:400 900;font-display:swap;src:url('./LXGWWenKai-sub.woff2') format('woff2')}")
+for oldname in ('LXGWWenKai-sub.woff2',):
+    p_old = os.path.join(CJK, oldname)
+    if os.path.exists(p_old):
+        os.remove(p_old)
 open(os.path.join(FONTS, 'cjk.css'), 'w').write('\n'.join(out) + '\n')
 json.dump({'chars': len(chars), 'hash': hashlib.md5(chars.encode()).hexdigest()}, open(os.path.join(CJK, 'charset.json'), 'w'))
 print('cjk.css written')

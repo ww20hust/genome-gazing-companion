@@ -168,12 +168,13 @@ def ch_style(c):
 def copy_assets():
     a = os.path.join(OUT, 'assets')
     if os.path.exists(a): shutil.rmtree(a)
-    os.makedirs(os.path.join(a, 'fonts', 'latin'), exist_ok=True)
-    latin = os.path.join(FONTS, 'latin')
+    os.makedirs(os.path.join(a, 'fonts'), exist_ok=True)
+    # v2 latin faces: Archivo (display/labels), Source Serif 4 (body), IBM Plex Mono (data)
+    latin = os.path.join(FONTS, 'v2')
     for f in os.listdir(latin):
-        if f.endswith('.woff2'):
-            shutil.copy2(os.path.join(latin, f), os.path.join(a, 'fonts', 'latin', f))
-    for f in ('OFL-Latin.txt', 'OFL-NotoSerifSC.txt', 'OFL-LXGWWenKai.txt'):
+        if f.endswith('.woff2') and f.startswith(('dmsans-', 'sourceserif-')):
+            shutil.copy2(os.path.join(latin, f), os.path.join(a, 'fonts', f))
+    for f in ('OFL-DMSans.txt', 'OFL-SourceSerif4.txt', 'OFL-NotoSansSC.txt', 'OFL-NotoSerifSC.txt'):
         if os.path.exists(os.path.join(FONTS, f)):
             shutil.copy2(os.path.join(FONTS, f), os.path.join(a, 'fonts', f))
     # cjk css generated separately by pipeline/subset_fonts.py
@@ -206,10 +207,11 @@ def copy_assets():
 
 # ----------------------------------------------------------------------------- layout
 def logo_svg():
-    return ('<svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">'
-            '<path d="M10 3.5c6 4 6 8.5 0 12.5s-6 8.5 0 12.5"/><path d="M22 3.5c-6 4-6 8.5 0 12.5s6 8.5 0 12.5"/></g>'
-            '<g stroke="var(--paper-raise)" stroke-width="5.2" stroke-linecap="round" fill="none"><path d="M10 6c4 2.5 8 2.5 12 0"/></g>'
-            '<g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" opacity=".55"><path d="M10 6c4 2.5 8 2.5 12 0"/></g></svg>')
+    """Register mark: a ruled cell with one solid band (a conjecture on the register)."""
+    return ('<svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9">'
+            '<rect x="2.2" y="2.2" width="23.6" height="23.6"/><path d="M2.2 9.4h23.6M2.2 18.6h23.6"/>'
+            '<path d="M9.4 2.2v23.6" opacity=".35"/></g>'
+            '<rect x="12.2" y="12.2" width="9.4" height="3.8" fill="var(--red)"/></svg>')
 
 def ui_json():
     return json.dumps(SITE, ensure_ascii=False)
@@ -245,7 +247,7 @@ def footer(root):
     return f'''<footer class="site-foot">
   <div class="inner">
     <div>
-      <div class="brandline">{logo_svg()}{both(esc(s["zh"]["site_name"]), esc(s["en"]["site_name"]))}</div>
+      <div class="brandline">{logo_svg().replace('class="mark"', 'class="mark" width="22" height="22"')}{both(esc(s["zh"]["site_name"]), esc(s["en"]["site_name"]))}</div>
       <p>{both(esc(s["zh"]["footer_blurb"]), esc(s["en"]["footer_blurb"]))}</p>
     </div>
     <div>
@@ -284,7 +286,7 @@ def page(root, active, title_zh, title_en, body, desc='', og_image='', og_path='
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="{root}assets/site.css">
 <link rel="stylesheet" href="{root}assets/fonts/cjk.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311201B'/%3E%3Cg fill='none' stroke='%23ECEFE6' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M11 5c6 4 6 8 0 11s-6 7 0 11'/%3E%3Cpath d='M21 5c-6 4-6 8 0 11s6 7 0 11'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230E1315'/%3E%3Cg fill='none' stroke='%23EFF1F1' stroke-width='2'%3E%3Crect x='5' y='5' width='22' height='22'/%3E%3Cpath d='M5 11h22M5 21h22'/%3E%3C/g%3E%3Crect x='12' y='14' width='8' height='4' fill='%23D2321C'/%3E%3C/svg%3E">
 </head>
 <body data-title-zh="{esc(title_zh)}" data-title-en="{esc(title_en)}">
 {header(root, active)}
@@ -311,7 +313,7 @@ def build_idiogram(root):
             lab_zh = f'#{SEQ[cid]:03d} · {md_plain(dc.get("title_zh", ""))}'
             label = f'{lab_zh} ({SITE["zh"]["st-" + st]})'
             bands.append(
-                f'<a class="band {st}" style="--ch:var({ch["ch"]})" href="{root}c/{cid}/index.html" '
+                f'<a class="band {st}" style="--ch:var({ch["ch"].replace("--c", "--k")})" href="{root}c/{cid}/index.html" '
                 f'data-seq="{SEQ[cid]:03d}" data-status="{st}" data-title-zh="{esc(lab_zh)}" data-title-en="{esc(md_plain(PAGES[cid]["body"]["title"]))}" '
                 f'aria-label="{esc(label)}"></a>')
         n_find = sum(1 for c in items if state_of(c) == 'finding')
@@ -319,18 +321,18 @@ def build_idiogram(root):
         foot_bits = []
         if n_find: foot_bits.append(f'<span class="f seal">{n_find} 项发现</span>')
         if n_test: foot_bits.append(f'<span class="f">{n_test} 项验证中</span>')
-        rows.append(f'''<div class="chrom" style="--ch:var({ch["ch"]})">
+        rows.append(f'''<div class="chrom" style="--ch:var({ch["ch"].replace("--c", "--k")})">
   <a class="lbl" href="{root}catalog/index.html?sec={ch['id']}"><span class="rn">{ch['no']:02d}</span><span class="nm">{both(esc(ch['zh']), esc(ch['en']))}</span><span class="ct">{len(items)}</span></a>
   <div class="track" role="list">{''.join(bands)}</div>
 </div>''')
     legend = f'''<div class="legend">
-  <span><i class="swatch open" style="background:var(--ink-3)"></i>{both("待实验验证的猜想", "Conjecture awaiting test")}</span>
-  <span><i class="swatch testing" style="color:var(--ink-3)"></i>{both("正在被验证（有条纹）", "Being tested (hatched)")}</span>
-  <span><i class="swatch finding" style="color:var(--seal);background:var(--seal)"></i>{both("已获实验支持（朱印）", "Experimentally supported (seal)")}</span>
-  <span style="margin-left:auto">{both("每一条带 = 一条猜想，按目录顺序排列；悬停或聚焦查看标题，点击进入研读", "One band = one conjecture, in catalog order. Hover or focus for its title; click to open")}</span>
+  <span><i class="swatch open"></i>{both("待实验验证的猜想", "Conjecture awaiting test")}</span>
+  <span><i class="swatch testing"></i>{both("正在被验证（有条纹）", "Being tested (hatched)")}</span>
+  <span><i class="swatch finding"></i>{both("已获实验支持", "Experimentally supported")}</span>
+  <span class="legend-note">{both("每一条带 = 一条猜想，按目录顺序排列；悬停或聚焦查看标题，点击进入研读", "One band = one conjecture, in catalog order. Hover or focus for its title; click to open")}</span>
 </div>'''
     return f'''<section class="idiogram" aria-label="All 270 conjectures at a glance">
-  <div class="top"><h2>{both("八章 · 270 条猜想一览", "Eight chapters, 270 conjectures at a glance")}</h2><span class="hint">{both("Catalog I · Genome Gazing 全目录", "The complete Catalog I · Genome Gazing")}</span></div>
+  <div class="top"><div><span class="plate-k">{both("全目录图版", "The whole catalog")}</span><h2>{both("八章 · 270 条猜想一览", "Eight chapters, 270 conjectures at a glance")}</h2></div><span class="hint">{both("Catalog I · Genome Gazing", "Catalog I · Genome Gazing")}</span></div>
   {''.join(rows)}
   {legend}
 </section>'''
@@ -363,7 +365,7 @@ def build_home():
     n_dry = sum(1 for c in ordered for e in CONT[c['id']].get('experiments', []) if e.get('type') == 'dry')
     n_charts = sum(1 for c in ordered for f in PAGES[c['id']].get('files', []) if f['name'].endswith('.svg'))
     hero = f'''<section class="hero"><div class="wrap">
-  <div class="kicker"><span class="dot"></span>{both("Claude Conjectures · Catalog I · Genome Gazing · Life Sciences", "Claude Conjectures · Catalog I · Genome Gazing · Life Sciences")}</div>
+  <div class="kicker"><span>{both("Claude Conjectures · Catalog I · Genome Gazing · Life Sciences", "Claude Conjectures · Catalog I · Genome Gazing · Life Sciences")}</span></div>
   <h1><span class="lang-zh">基因组凝望</span><span class="lang-en">Genome <span class="thin">Gazing</span></span></h1>
   <div class="deck">
     <p class="lead"><span class="lang-zh"><strong>270 条由 AI 代理从公开生物数据中发掘的候选发现</strong>，被 Anthropic 整理成一份开放目录，等待实验检验。本站是它的独立研读档案：每条猜想都有中英双语的背景综述、证据细读，以及一份可操作的验证实验方案——湿实验与数据分析并举。</span><span class="lang-en"><strong>270 candidate discoveries</strong>, surfaced by teams of Claude agents from public biological data and published by Anthropic as an open catalog awaiting experimental test. This is an independent reader’s companion: every conjecture gets a bilingual background briefing, a close reading of the evidence, and an actionable validation plan — wet-lab and computational.</span></p>
@@ -380,8 +382,8 @@ def build_home():
   <div class="st"><div class="num">270</div><div class="cap">{both("条猜想，分 8 章", "conjectures in 8 chapters")}</div></div>
   <div class="st seal"><div class="num">{len(findings)}</div><div class="cap">{both("条已获直接实验支持（finding）", "supported by direct experiments (findings)")}</div></div>
   <div class="st"><div class="num">{len(testing)}</div><div class="cap">{both("条正在被实验室验证中", "being tested by labs right now")}</div></div>
-  <div class="st"><div class="num">{n_exp}<small>条</small></div><div class="cap">{both(f"验证实验设计（湿实验 {n_wet} · 数据分析 {n_dry}）", f"proposed validation experiments ({n_wet} wet · {n_dry} dry)")}</div></div>
-  <div class="st"><div class="num">{n_charts}<small>幅</small></div><div class="cap">{both("原站矢量图表，全部本地化", "original vector figures, bundled locally")}</div></div>
+  <div class="st"><div class="num">{n_exp:,}<small>条</small></div><div class="cap">{both(f"验证实验设计（湿实验 {n_wet} · 数据分析 {n_dry}）", f"proposed validation experiments ({n_wet} wet · {n_dry} dry)")}</div></div>
+  <div class="st"><div class="num">{n_charts:,}<small>幅</small></div><div class="cap">{both("原站矢量图表，全部本地化", "original vector figures, bundled locally")}</div></div>
 </div></div>'''
 
     # feature: findings
@@ -424,19 +426,24 @@ def build_home():
 
     # chapters
     ch_cards = []
+    ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
     for ch in CHAPTERS:
         items = [c for c in ordered if c['section'] == ch['id']]
         nf = sum(1 for c in items if state_of(c) == 'finding'); nt = sum(1 for c in items if state_of(c) == 'testing')
-        ex = items[0]['id']
+        foot_bits = []
+        if nf: foot_bits.append(f'<span class="f seal">{both(f"{nf} 项已获实验支持", f"{nf} finding{'s' if nf != 1 else ''}")}</span>')
+        if nt: foot_bits.append(f'<span class="f">{both(f"{nt} 项正在验证中", f"{nt} being tested")}</span>')
+        if not foot_bits: foot_bits.append(f'<span class="f">{both("全部待验证", "All awaiting test")}</span>')
         ch_cards.append(f'''<a class="chap" href="catalog/index.html?sec={ch['id']}" style="--ch:var({ch['ch']})">
-  <div class="top"><span>{both(f'第 {ch["no"]} 章', ['Chapter I','Chapter II','Chapter III','Chapter IV','Chapter V','Chapter VI','Chapter VII','Chapter VIII'][ch['no']-1])}</span><span class="n">{len(items)} {both("条", "entries")}</span></div>
-  <h3>{both(esc(ch['zh']), esc(ch['en']))}</h3>
-  <div class="en-name">{both(esc(ch['en']), esc(ch['zh']))}</div>
+  <span class="roman" aria-hidden="true">{ROMAN[ch['no']-1]}</span>
+  <div class="c-title"><h3>{both(esc(ch['zh']), esc(ch['en']))}</h3><div class="en-name">{both(esc(ch['en']), esc(ch['zh']))}</div></div>
+  <div class="c-meta"><b>{len(items)}</b>{both("条", "entries")}</div>
   <p>{both(esc(ch['zh_blurb']), esc(ch['en_blurb']))}</p>
-  <div class="foot"><span class="f">{both(f"含 {nf} 项发现 · {nt} 项验证中", f"{nf} finding{'s' if nf!=1 else ''} · {nt} being tested")}</span></div>
+  <div class="mini" aria-hidden="true">{''.join(f'<i class="{state_of(cc)}"></i>' for cc in items)}</div>
+  <div class="foot">{''.join(foot_bits)}</div>
 </a>''')
     chapters_sec = f'''<section class="sec"><div class="wrap">
-  <div class="sec-head"><h2>{both("八章：从遗传密码到人类生物学", "Eight chapters, from the genetic code to human biology")}</h2><span class="sub">{both("目录按主题组织。每一章的颜色贯穿全站——首页的章节色带、卡片边线与标签都使用同一套色系。", "The catalog is organised by theme. Each chapter has one hue used throughout the site — on the chapter bands above, the card edges and the pills.")}</span></div>
+  <div class="sec-head"><h2>{both("八章：从遗传密码到人类生物学", "Eight chapters, from the genetic code to human biology")}</h2><span class="sub">{both("目录按主题组织。每一章的颜色贯穿全站——总目录色带、目录行的色标与标签都使用同一套色系。", "The catalog is organised by theme. Each chapter has one hue used throughout the site — on the register bands above, the row markers and the labels.")}</span></div>
   <div class="chapters">{''.join(ch_cards)}</div>
 </div></section>'''
 
@@ -479,10 +486,13 @@ def build_catalog():
         orig_url = f'{SRC_SITE}/{cid}'
         dfv = d.get('difficulty', 'medium')
         cards.append(f'''<article class="ccard" style="{ch_style(c)}" data-id="{cid}" data-seq="{SEQ[cid]}" data-sec="{c['section']}" data-status="{st}" data-testing="{'1' if st=='testing' else '0'}" data-approach="{esc(d.get('approach','both'))}" data-diff="{esc(dfv)}" data-search-en="{esc(search_en)}" data-search-zh="{esc(search_zh)}">
-  <div class="line"><span class="no">#{SEQ[cid]:03d}</span><span>{both(f"第 {ch['no']} 章", esc(ch['en']))}</span><span>· {cid}</span></div>
-  <h3><a class="ctitle" href="../c/{cid}/index.html">{both(inline_md(d['title_zh']), inline_md(b['title']))}</a></h3>
-  <p>{both(inline_md(d['card_text_zh']), inline_md(b['card']['text']))}</p>
-  <div class="tags">{tags}<a class="orig-link" href="{esc(orig_url)}" target="_blank" rel="noopener" title="conjectures.claude.com/genome-gazing/{cid} — 原站条目 / original entry">{both("原站原文", "Original")} <span aria-hidden="true">↗</span></a></div>
+  <div class="c-no">#{SEQ[cid]:03d}</div>
+  <div class="c-body">
+    <h3><a class="ctitle" href="../c/{cid}/index.html">{both(inline_md(d['title_zh']), inline_md(b['title']))}</a></h3>
+    <p>{both(inline_md(d['card_text_zh']), inline_md(b['card']['text']))}</p>
+    <div class="c-chap"><i class="sw"></i><span>{both(f"第 {ch['no']} 章 · " + esc(ch['zh']), "Ch. " + str(ch['no']) + " · " + esc(ch['en']))}</span><span>· id {cid}</span></div>
+  </div>
+  <div class="tags"><div class="st-line">{status_pills(c, 'zh')}</div><div class="ap-line">{approach_pill(d)}{diff_pill(d)}</div><a class="orig-link" href="{esc(orig_url)}" target="_blank" rel="noopener" title="conjectures.claude.com/genome-gazing/{cid} — 原站条目 / original entry">{both("原站原文", "Original")} <span aria-hidden="true">↗</span></a></div>
 </article>''')
     # full-text search index (loaded lazily by site.js on first keystroke)
     def _clean(t):
@@ -509,7 +519,7 @@ def build_catalog():
     body = f'''<section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="../index.html">{both("首页", "Home")}</a><span class="sep">/</span><span>{both("全部猜想", "All conjectures")}</span></div>
   <h1>{both("全部 270 条猜想", "All 270 conjectures")}</h1>
-  <p class="sub">{both("按章节、状态与验证路径筛选，按验证难度排序，或输入任意关键词——基因、物种、过程、蛋白名中英文皆可；搜索覆盖原文全文与研读正文。每张卡片右下角的“原站原文 ↗”可直达 conjectures.claude.com 对应条目。按 <kbd>/</kbd> 快速聚焦搜索框。", "Filter by chapter, status and validation route, sort by validation difficulty, or type any keyword — gene, species, process or protein, in English or Chinese. Search covers the full original text and the editorial dossiers. The “Original ↗” link on each card opens the entry on conjectures.claude.com. Press <kbd>/</kbd> to jump to the search box.")}</p>
+  <p class="sub">{both("按章节、状态与验证路径筛选，按验证难度排序，或输入任意关键词——基因、物种、过程、蛋白名中英文皆可；搜索覆盖原文全文与研读正文。每行右侧的“原站原文 ↗”可直达 conjectures.claude.com 对应条目。按 <kbd>/</kbd> 快速聚焦搜索框。", "Filter by chapter, status and validation route, sort by validation difficulty, or type any keyword — gene, species, process or protein, in English or Chinese. Search covers the full original text and the editorial dossiers. The “Original ↗” link on each row opens the entry on conjectures.claude.com. Press <kbd>/</kbd> to jump to the search box.")}</p>
 </div></section>
 <div class="filters" id="filters"><div class="wrap">
   <button class="filter-toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">{both("筛选与搜索", "Filter &amp; search")} <span aria-hidden="true">▾</span></button><span class="cat-count-m" id="cat-count-m" aria-hidden="true"></span>
@@ -834,8 +844,8 @@ def build_methods():
     body_zh = f'''
 <section class="page-head"><div class="article">
   <div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><span>方法与发布</span></div>
-  <h1 style="font-size:clamp(2.4rem,5vw,4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05">方法与发布</h1>
-  <p class="lead" style="margin-top:16px;color:var(--ink-2);font-size:1.14rem;line-height:1.65">这份档案是怎么做出来的：数据从哪来、编辑内容怎么写、验证方案依据什么原则设计，以及本站的局限。</p>
+  <h1>方法与发布</h1>
+  <p class="sub">这份档案是怎么做出来的：数据从哪来、编辑内容怎么写、验证方案依据什么原则设计，以及本站的局限。</p>
 </div></section>
 <div class="article">
   <h2>一、数据快照</h2>
@@ -891,8 +901,8 @@ def build_methods():
     body_en = f'''
 <section class="page-head"><div class="article">
   <div class="crumbs"><a href="../index.html">Home</a><span class="sep">/</span><span>Methods &amp; release</span></div>
-  <h1 style="font-size:clamp(2.4rem,5vw,4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05">Methods &amp; release</h1>
-  <p class="lead" style="margin-top:16px;color:var(--ink-2);font-size:1.14rem;line-height:1.65">How this companion was made: where the data come from, how the editorial content was written, the principles behind the validation plans, and the limits of the whole exercise.</p>
+  <h1>Methods &amp; release</h1>
+  <p class="sub">How this companion was made: where the data come from, how the editorial content was written, the principles behind the validation plans, and the limits of the whole exercise.</p>
 </div></section>
 <div class="article">
   <h2>1. Data snapshot</h2>
@@ -955,8 +965,8 @@ def build_about():
     body_zh = '''
 <section class="page-head"><div class="article">
   <div class="crumbs"><a href="../index.html">首页</a><span class="sep">/</span><span>关于本档案</span></div>
-  <h1 style="font-size:clamp(2.4rem,5vw,4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05">关于本档案</h1>
-  <p class="lead" style="margin-top:16px;color:var(--ink-2);font-size:1.14rem;line-height:1.65">一份围绕 Anthropic“Claude Conjectures · Genome Gazing”的独立、双语、可操作的研读档案。</p>
+  <h1>关于本档案</h1>
+  <p class="sub">一份围绕 Anthropic“Claude Conjectures · Genome Gazing”的独立、双语、可操作的研读档案。</p>
 </div></section>
 <div class="article">
   <h2>为什么做这件事</h2>
@@ -978,8 +988,8 @@ def build_about():
     body_en = '''
 <section class="page-head"><div class="article">
   <div class="crumbs"><a href="../index.html">Home</a><span class="sep">/</span><span>About</span></div>
-  <h1 style="font-size:clamp(2.4rem,5vw,4rem);font-weight:500;letter-spacing:-.03em;line-height:1.05">About this companion</h1>
-  <p class="lead" style="margin-top:16px;color:var(--ink-2);font-size:1.14rem;line-height:1.65">An independent, bilingual, actionable reader’s guide to Anthropic’s Claude Conjectures · Genome Gazing.</p>
+  <h1>About this companion</h1>
+  <p class="sub">An independent, bilingual, actionable reader’s guide to Anthropic’s Claude Conjectures · Genome Gazing.</p>
 </div></section>
 <div class="article">
   <h2>Why this exists</h2>

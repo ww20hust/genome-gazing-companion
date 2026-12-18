@@ -52,7 +52,7 @@ pipeline/
   subset_fonts.py         把中文字体裁剪为仅含站内字符的 woff2 子集
   qa_site.py              站内链接、资源与渲染瑕疵的静态检查
   assets/site.css|js      设计系统与交互（零依赖）
-  fonts/                  自托管字体（Fraunces / Newsreader / JetBrains Mono / 思源宋体 / 霞鹜文楷 Lite）
+  fonts/                  自托管字体（DM Sans / Source Serif 4 / 思源黑体 / 思源宋体，均为 OFL 许可）
   EDITORIAL_GUIDE.md      编辑规范
 site/                     构建产物（即发布内容）
 ```
