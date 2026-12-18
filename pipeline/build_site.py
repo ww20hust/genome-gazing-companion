@@ -445,7 +445,7 @@ def build_home():
   <div class="steps">
     <div class="step"><div class="k">01 · {both("背景", "Background")}</div><h3>{both("它为什么值得一问", "Why the question matters")}</h3><p>{both("把猜想放回学科脉络：教科书怎么说、此前有谁知道什么、数据里的异常在哪里、若成立意味着什么。", "Places the conjecture in its field: what textbooks say, what was already known, where the data depart from expectation, and what it would mean if true.")}</p></div>
     <div class="step"><div class="k">02 · {both("证据", "Evidence")}</div><h3>{both("证据能推到哪一步", "How far the evidence goes")}</h3><p>{both("逐条拆解原站的支持证据与作者自陈的局限，指出最强的一环和最大的替代解释，给出有理由的强弱判断。", "Walks through each line of original evidence and the authors’ own stated limitations, names the strongest link and the biggest alternative explanation, and gives a reasoned verdict.")}</p></div>
-    <div class="step"><div class="k">03 · {both("验证", "Validation")}</div><h3>{both("怎样把它证实或证伪", "How to confirm or refute it")}</h3><p>{both("3–5 个按性价比排序的实验设计：湿实验写清体系、样本、对照与读出；数据分析写清数据集、零模型与判定阈值——每个都附带明确的证伪标准。", "Three to five experiments ordered by cost and decisiveness: wet-lab designs name systems, samples, controls and readouts; dry designs name datasets, null models and decision rules — each with an explicit falsification criterion.")}</p></div>
+    <div class="step"><div class="k">03 · {both("验证", "Validation")}</div><h3>{both("怎样把它证实或证伪", "How to confirm or refute it")}</h3><p>{both("4–5 个按性价比排序的实验设计：湿实验写清体系、样本、对照与读出；数据分析写清数据集、零模型与判定阈值——每个都附带明确的证伪标准。", "Four to five experiments ordered by cost and decisiveness: wet-lab designs name systems, samples, controls and readouts; dry designs name datasets, null models and decision rules — each with an explicit falsification criterion.")}</p></div>
   </div>
 </div></section>'''
     desc_zh = '对 Anthropic Claude Conjectures《基因组凝望》全部 270 条猜想的中英双语研读：背景综述、证据解读与验证实验设计。'
@@ -842,7 +842,7 @@ def build_methods():
   <p>本站的全部原站内容来自 <a href="https://conjectures.claude.com/genome-gazing/">conjectures.claude.com</a> 于 {SNAPSHOT_DATE} 的公开数据镜像（数据修订号 <code>{rel}</code>）：1 个合集、8 个章节、{len(ordered)} 条猜想页面（共 {n_ev} 段支持证据块；原文约 {n_chars/1e6:.1f} 百万字符）、{n_svg} 个 SVG 矢量图表（270 张总览图 + {n_svg-270} 张证据图）、{n_png} 张实验验证凝胶图与 {n_share} 张分享预览图，以及每条猜想的参考文献、数据来源与局限说明。另有 Anthropic 技术论文（Yoon et al. 2026）与“关于”页面作为背景资料。</p>
   <div class="stat-blocks">
     <div class="sblock"><h3>原站记录</h3><div class="big">{len(ordered)}<small> 条猜想 · {len(CHAPTERS)} 章</small></div><p>其中 {ap_counts and sum(1 for c in ordered if state_of(c)=='finding')} 条已获实验支持（finding），{sum(1 for c in ordered if state_of(c)=='testing')} 条标注“正在验证中”，其余 {sum(1 for c in ordered if state_of(c)=='conjecture')} 条等待检验。</p></div>
-    <div class="sblock"><h3>本档案新增</h3><div class="big">{len(exps)}<small> 个验证实验设计 · {n_wet_total(exps)} 湿 / {n_dry_total(exps)} 干</small></div><p>每条猜想 3–5 个互补实验，外加中英双语的背景综述与证据解读，全部以 CC BY 4.0 发布。</p></div>
+    <div class="sblock"><h3>本档案新增</h3><div class="big">{len(exps):,}<small> 个验证实验设计 · {n_wet_total(exps)} 湿 / {n_dry_total(exps)} 干</small></div><p>每条猜想 4–5 个互补实验，外加中英双语的背景综述与证据解读，全部以 CC BY 4.0 发布。</p></div>
   </div>
 
   <h2>二、原站说了什么：Claude Conjectures 与“基因组凝望”</h2>
@@ -861,7 +861,7 @@ def build_methods():
     <li><strong>标题、卡片与“若成立意味着什么”的中文译介</strong>——忠实对应原文。</li>
     <li><strong>背景综述</strong>（中英双语）——把猜想放回学科脉络：教科书事实、此前的已知与未知、数据中的异常、若成立的意义。事实均可在原站档案中找到出处。</li>
     <li><strong>证据解读</strong>（中英双语）——逐类拆解原站证据的方向与量级，结合原作者自陈的局限，给出有理由的强弱评估，并点出最大的替代解释。</li>
-    <li><strong>验证方案</strong>（中英双语）——3–5 个按“最具决定性 / 最低成本”排序的实验，湿实验与数据分析并举；每个实验写明设计、阳性读出与证伪标准，并标注整体验证路径（湿/干/兼有）与难度（低/中/高）。</li>
+    <li><strong>验证方案</strong>（中英双语）——4–5 个按“最具决定性 / 最低成本”排序的实验，湿实验与数据分析并举；每个实验写明设计、阳性读出与证伪标准，并标注整体验证路径（湿/干/兼有）与难度（低/中/高）。</li>
     <li><strong>注意事项</strong>——针对该猜想特有的陷阱。</li>
     <li><strong>原文记录</strong>——原站英文全文（摘要、证据、局限、后续问题、参考文献、数据来源、披露）原样保留，可展开查阅。</li>
   </ol>
@@ -899,7 +899,7 @@ def build_methods():
   <p>All original material comes from a public-data mirror of <a href="https://conjectures.claude.com/genome-gazing/">conjectures.claude.com</a> taken on {SNAPSHOT_DATE} (data revision <code>{rel}</code>): one collection, eight chapters, {len(ordered)} conjecture pages ({n_ev} supporting-evidence blocks; about {n_chars/1e6:.1f} million characters of original text), {n_svg} vector figures (270 overview figures + {n_svg-270} evidence charts), {n_png} experimental-validation gels and {n_share} share previews, and for every entry its references, data sources and stated limitations. Anthropic’s technical paper (Yoon et al. 2026) and “About” page were used as background.</p>
   <div class="stat-blocks">
     <div class="sblock"><h3>Original record</h3><div class="big">{len(ordered)}<small> conjectures · {len(CHAPTERS)} chapters</small></div><p>{sum(1 for c in ordered if state_of(c)=='finding')} experimentally supported findings, {sum(1 for c in ordered if state_of(c)=='testing')} marked “being tested”, and {sum(1 for c in ordered if state_of(c)=='conjecture')} awaiting test.</p></div>
-    <div class="sblock"><h3>Added by this companion</h3><div class="big">{len(exps)}<small> validation experiments · {n_wet_total(exps)} wet / {n_dry_total(exps)} dry</small></div><p>Three to five complementary experiments per conjecture, plus bilingual background briefings and evidence readings, released under CC BY 4.0.</p></div>
+    <div class="sblock"><h3>Added by this companion</h3><div class="big">{len(exps):,}<small> validation experiments · {n_wet_total(exps)} wet / {n_dry_total(exps)} dry</small></div><p>Four to five complementary experiments per conjecture, plus bilingual background briefings and evidence readings, released under CC BY 4.0.</p></div>
   </div>
 
   <h2>2. What the original site says: Claude Conjectures and Genome Gazing</h2>
@@ -918,7 +918,7 @@ def build_methods():
     <li><strong>Chinese rendering of the title, card and “significance if true”</strong>, faithful to the original.</li>
     <li><strong>Background &amp; significance</strong> (bilingual): the textbook fact, what was and was not known, the anomaly in the data and the stakes. Every factual statement is traceable to the dossier.</li>
     <li><strong>Reading the evidence</strong> (bilingual): what each line of evidence shows and how strongly, weighed against the authors’ own stated limitations, with the strongest link and the biggest alternative explanation named.</li>
-    <li><strong>How to test it</strong> (bilingual): three to five experiments ordered from most decisive and cheapest to most ambitious, mixing wet-lab and computational designs, each with a design, a positive readout and a falsification criterion, plus an overall route (wet / dry / both) and difficulty (low / medium / high).</li>
+    <li><strong>How to test it</strong> (bilingual): four to five experiments ordered from most decisive and cheapest to most ambitious, mixing wet-lab and computational designs, each with a design, a positive readout and a falsification criterion, plus an overall route (wet / dry / both) and difficulty (low / medium / high).</li>
     <li><strong>Caveats &amp; pitfalls</strong> specific to the conjecture.</li>
     <li><strong>Original record</strong>: the complete English text from the original entry (summary, evidence, limitations, follow-ups, references, data sources, disclosures), preserved verbatim.</li>
   </ol>
@@ -961,7 +961,7 @@ def build_about():
 <div class="article">
   <h2>为什么做这件事</h2>
   <p>2026 年 12 月，Anthropic 把 270 条由 AI 代理从公开生物数据中发掘的“猜想”一次性公开，并为每条开放实验资助申请。这是一份罕见的科学文献：英文、密集、以证据为中心，却几乎没有交代每条猜想的来龙去脉，也没有告诉你如果要在自己的实验室里检验它，第一步该做什么。中文读者面对的隔阂更大。</p>
-  <p>本档案试图补上三块：<strong>背景</strong>——把猜想放回它所处的生物学传统；<strong>解读</strong>——把原站的证据线索、作者自陈的局限与最大的替代解释摆在一起，给出可辩护的强弱判断；<strong>验证</strong>——为每一条猜想设计 3–5 个互补实验，湿实验与数据分析并举，写明读出与证伪标准。</p>
+  <p>本档案试图补上三块：<strong>背景</strong>——把猜想放回它所处的生物学传统；<strong>解读</strong>——把原站的证据线索、作者自陈的局限与最大的替代解释摆在一起，给出可辩护的强弱判断；<strong>验证</strong>——为每一条猜想设计 4–5 个互补实验，湿实验与数据分析并举，写明读出与证伪标准。</p>
   <h2>编辑原则</h2>
   <ul>
     <li><strong>忠实于原文。</strong>背景与解读中的事实、数字、物种名、基因名与数据来源均取自原站条目，参考文献沿用原站编号。</li>
@@ -984,7 +984,7 @@ def build_about():
 <div class="article">
   <h2>Why this exists</h2>
   <p>In December 2026 Anthropic released 270 “conjectures” surfaced by Claude agents from public biological data, with grant funding open for each. It is an unusual kind of scientific document: English, dense, evidence-centred, and almost silent about where each conjecture comes from or what a lab should do first to test it. For a Chinese-speaking reader the gap is wider still.</p>
-  <p>This companion fills in three things: <strong>background</strong> — the biological tradition the conjecture belongs to; <strong>reading</strong> — the lines of evidence, the authors’ own stated limitations and the biggest alternative explanations set side by side, with a defensible verdict on strength; and <strong>validation</strong> — three to five complementary experiments per conjecture, wet-lab and computational, each with a readout and a falsification criterion.</p>
+  <p>This companion fills in three things: <strong>background</strong> — the biological tradition the conjecture belongs to; <strong>reading</strong> — the lines of evidence, the authors’ own stated limitations and the biggest alternative explanations set side by side, with a defensible verdict on strength; and <strong>validation</strong> — four to five complementary experiments per conjecture, wet-lab and computational, each with a readout and a falsification criterion.</p>
   <h2>Editorial principles</h2>
   <ul>
     <li><strong>Faithful to the original.</strong> Facts, numbers, species, genes and data sources in the background and reading sections come from the original entries; citation numbers follow the originals.</li>
