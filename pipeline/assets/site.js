@@ -17,6 +17,13 @@
     document.querySelectorAll('[data-ph-zh]').forEach(function (el) {
       el.setAttribute('placeholder', el.getAttribute(lang === 'zh' ? 'data-ph-zh' : 'data-ph-en') || '');
     });
+    /* <option> cannot hold the language spans, so swap its text directly */
+    document.querySelectorAll('option[data-zh]').forEach(function (el) {
+      el.textContent = el.getAttribute(lang === 'zh' ? 'data-zh' : 'data-en') || '';
+    });
+    document.querySelectorAll('[data-aria-zh]').forEach(function (el) {
+      el.setAttribute('aria-label', el.getAttribute(lang === 'zh' ? 'data-aria-zh' : 'data-aria-en') || '');
+    });
     document.dispatchEvent(new CustomEvent('gg:lang', { detail: { lang: lang } }));
   }
   var saved = null;
@@ -65,7 +72,7 @@
   var grid = document.getElementById('cat-grid');
   if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.ccard'));
-    var state = { sec: 'all', status: 'all', approach: 'all', q: '' };
+    var state = { sec: 'all', status: 'all', approach: 'all', q: '', sort: 'default' };
     var fullText = null, fullTextLoading = false;
     function loadFullText() {
       if (fullText || fullTextLoading) return;
@@ -120,9 +127,31 @@
     }
     var ft = document.getElementById('filter-toggle'), fbox = document.getElementById('filters');
     if (ft && fbox) ft.addEventListener('click', function () { var open = fbox.classList.toggle('open'); ft.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+    /* sorting (works on the DOM nodes themselves; hidden cards stay in place) */
+    var sortSel = document.getElementById('cat-sort');
+    var DIFF_ORDER = { low: 0, medium: 1, high: 2 };
+    function applySort() {
+      var mode = state.sort;
+      var nodes = Array.prototype.slice.call(grid.querySelectorAll('.ccard'));
+      if (mode === 'default') nodes.sort(function (a, b) { return (+a.getAttribute('data-seq')) - (+b.getAttribute('data-seq')); });
+      else {
+        var dir = mode === 'diff-asc' ? 1 : -1;
+        nodes.sort(function (a, b) {
+          var da = (DIFF_ORDER[a.getAttribute('data-diff')] || 0) - (DIFF_ORDER[b.getAttribute('data-diff')] || 0);
+          if (da !== 0) return da * dir;
+          return (+a.getAttribute('data-seq')) - (+b.getAttribute('data-seq'));
+        });
+      }
+      var frag = document.createDocumentFragment();
+      nodes.forEach(function (n) { frag.appendChild(n); });
+      grid.appendChild(frag);
+    }
+    if (sortSel) sortSel.addEventListener('change', function () { state.sort = sortSel.value; applySort(); apply(); });
     var reset = document.getElementById('cat-reset');
     if (reset) reset.addEventListener('click', function () {
-      state = { sec: 'all', status: 'all', approach: 'all', q: '' };
+      state = { sec: 'all', status: 'all', approach: 'all', q: '', sort: 'default' };
+      if (sortSel) sortSel.value = 'default';
+      applySort();
       if (qInput) qInput.value = '';
       document.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-val') === 'all' ? 'true' : 'false'); });
       apply();
@@ -135,6 +164,8 @@
         if (p.get(k)) { var b = document.querySelector('[data-filter="' + k + '"][data-val="' + p.get(k) + '"]'); if (b) b.click(); }
       });
       if (p.get('q')) { qInput.value = p.get('q'); state.q = p.get('q'); loadFullText(); }
+      var srt = p.get('sort');
+      if (srt && sortSel && /^(default|diff-asc|diff-desc)$/.test(srt)) { sortSel.value = srt; state.sort = srt; applySort(); }
     } catch (e) {}
     apply();
     // warm the full-text index once the page is idle so the first keystroke feels instant

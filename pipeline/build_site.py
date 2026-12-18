@@ -20,7 +20,11 @@ FONTS = os.path.join(ROOT, 'pipeline', 'fonts')
 ALLOW_MISSING = '--allow-missing' in sys.argv
 SNAPSHOT_DATE = '2026-12-18'
 SRC_SITE = 'https://conjectures.claude.com/genome-gazing'
-SITE_URL = 'https://ww20hust.github.io/genome-gazing-companion/'
+# Canonical URL used for og:url / og:image. Overridable so a mirror on another host
+# (e.g. GitLab Pages) can build with its own address; defaults to the GitHub Pages site.
+SITE_URL = os.environ.get('SITE_URL', 'https://ww20hust.github.io/genome-gazing-companion/')
+if not SITE_URL.endswith('/'):
+    SITE_URL += '/'
 
 MD = mdlib.Markdown(extensions=['tables', 'sane_lists'])
 
@@ -462,6 +466,9 @@ def build_catalog():
                 f'<button class="chip" type="button" data-filter="approach" data-val="wet" aria-pressed="false">{both("以湿实验为主", "Wet lab")}</button>'
                 f'<button class="chip" type="button" data-filter="approach" data-val="dry" aria-pressed="false">{both("以数据分析为主", "Data analysis")}</button>'
                 f'<button class="chip" type="button" data-filter="approach" data-val="both" aria-pressed="false">{both("湿 + 干", "Both")}</button>')
+    sort_ctl = f'''<label class="sort-box" for="cat-sort"><span class="sort-k">{both("按验证难度排序", "Sort by validation difficulty")}</span><span class="select-wrap"><select id="cat-sort" name="sort" aria-label="按验证难度排序 / Sort by validation difficulty" data-aria-zh="按验证难度排序" data-aria-en="Sort by validation difficulty"><option value="default" data-zh="目录顺序（默认）" data-en="Catalog order (default)">目录顺序（默认）</option><option value="diff-asc" data-zh="难度：低 → 高（最易入手在前）" data-en="Difficulty: low → high (easiest first)">难度：低 → 高（最易入手在前）</option><option value="diff-desc" data-zh="难度：高 → 低（最硬骨头在前）" data-en="Difficulty: high → low (hardest first)">难度：高 → 低（最硬骨头在前）</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></label>'''
+    df_counts = collections.Counter(CONT[c['id']].get('difficulty', 'medium') for c in ordered)
+    sort_hint = both(f"难度为编者对验证技术/成本/周期的评估：低 {df_counts['low']} 条 · 中 {df_counts['medium']} 条 · 高 {df_counts['high']} 条", f"Difficulty is the editors’ estimate of technical, cost and time demands: low {df_counts['low']} · medium {df_counts['medium']} · high {df_counts['high']}")
     cards = []
     for c in ordered:
         cid = c['id']; d = CONT[cid]; b = PAGES[cid]['body']; ch = ch_of(c); st = state_of(c)
@@ -469,12 +476,14 @@ def build_catalog():
         search_en = ' '.join([md_plain(b['title']), md_plain(b['card']['text']), md_plain(b['card']['short']), topics, cid])
         search_zh = ' '.join([md_plain(d['title_zh']), md_plain(d['card_text_zh']), md_plain(d['card_short_zh']), topics])
         tags = status_pills(c, 'zh') + approach_pill(d) + diff_pill(d)
-        cards.append(f'''<a class="ccard" href="../c/{cid}/index.html" style="{ch_style(c)}" data-id="{cid}" data-sec="{c['section']}" data-status="{st}" data-testing="{'1' if st=='testing' else '0'}" data-approach="{esc(d.get('approach','both'))}" data-search-en="{esc(search_en)}" data-search-zh="{esc(search_zh)}">
+        orig_url = f'{SRC_SITE}/{cid}'
+        dfv = d.get('difficulty', 'medium')
+        cards.append(f'''<article class="ccard" style="{ch_style(c)}" data-id="{cid}" data-seq="{SEQ[cid]}" data-sec="{c['section']}" data-status="{st}" data-testing="{'1' if st=='testing' else '0'}" data-approach="{esc(d.get('approach','both'))}" data-diff="{esc(dfv)}" data-search-en="{esc(search_en)}" data-search-zh="{esc(search_zh)}">
   <div class="line"><span class="no">#{SEQ[cid]:03d}</span><span>{both(f"第 {ch['no']} 章", esc(ch['en']))}</span><span>· {cid}</span></div>
-  <h3>{both(inline_md(d['title_zh']), inline_md(b['title']))}</h3>
+  <h3><a class="ctitle" href="../c/{cid}/index.html">{both(inline_md(d['title_zh']), inline_md(b['title']))}</a></h3>
   <p>{both(inline_md(d['card_text_zh']), inline_md(b['card']['text']))}</p>
-  <div class="tags">{tags}</div>
-</a>''')
+  <div class="tags">{tags}<a class="orig-link" href="{esc(orig_url)}" target="_blank" rel="noopener" title="conjectures.claude.com/genome-gazing/{cid} — 原站条目 / original entry">{both("原站原文", "Original")} <span aria-hidden="true">↗</span></a></div>
+</article>''')
     # full-text search index (loaded lazily by site.js on first keystroke)
     def _clean(t):
         return re.sub(r'\s+', ' ', t or '').strip()
@@ -500,13 +509,14 @@ def build_catalog():
     body = f'''<section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="../index.html">{both("首页", "Home")}</a><span class="sep">/</span><span>{both("全部猜想", "All conjectures")}</span></div>
   <h1>{both("全部 270 条猜想", "All 270 conjectures")}</h1>
-  <p class="sub">{both("按章节、状态与验证路径筛选，或输入任意关键词——基因、物种、过程、蛋白名中英文皆可；搜索覆盖原文全文与研读正文。按 <kbd>/</kbd> 快速聚焦搜索框。", "Filter by chapter, status and validation route, or type any keyword — gene, species, process or protein, in English or Chinese. Search covers the full original text and the editorial dossiers. Press <kbd>/</kbd> to jump to the search box.")}</p>
+  <p class="sub">{both("按章节、状态与验证路径筛选，按验证难度排序，或输入任意关键词——基因、物种、过程、蛋白名中英文皆可；搜索覆盖原文全文与研读正文。每张卡片右下角的“原站原文 ↗”可直达 conjectures.claude.com 对应条目。按 <kbd>/</kbd> 快速聚焦搜索框。", "Filter by chapter, status and validation route, sort by validation difficulty, or type any keyword — gene, species, process or protein, in English or Chinese. Search covers the full original text and the editorial dossiers. The “Original ↗” link on each card opens the entry on conjectures.claude.com. Press <kbd>/</kbd> to jump to the search box.")}</p>
 </div></section>
 <div class="filters" id="filters"><div class="wrap">
   <button class="filter-toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">{both("筛选与搜索", "Filter &amp; search")} <span aria-hidden="true">▾</span></button><span class="cat-count-m" id="cat-count-m" aria-hidden="true"></span>
   <div class="row"><span class="lab">{both("章节", "Chapter")}</span><div class="chips-scroll">{ch_chips}</div></div>
   <div class="row opt"><span class="lab">{both("状态", "Status")}</span><div class="chips-scroll">{st_chips}</div><label class="search-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cat-q" type="search" autocomplete="off" data-ph-zh="搜索标题、正文、物种、基因、实验…" data-ph-en="Search titles, text, species, genes, experiments…" aria-label="搜索猜想 / Search conjectures"></label></div>
   <div class="row opt"><span class="lab">{both("路径", "Route")}</span><div class="chips-scroll">{ap_chips}<button class="chip" type="button" id="cat-reset" style="margin-left:4px">{both("重置筛选", "Reset")}</button></div><span class="cat-count" id="cat-count" aria-live="polite"></span></div>
+  <div class="row opt sort-row"><span class="lab">{both("排序", "Sort")}</span><div class="sort-line">{sort_ctl}<span class="sort-hint">{sort_hint}</span></div></div>
 </div></div>
 <section><div class="wrap">
   <div class="cat-grid" id="cat-grid">{''.join(cards)}</div>
@@ -601,6 +611,11 @@ def build_detail(c):
     <span class="meta-mini">No. {SEQ[cid]:03d} / 270 · id {cid} · v{j['version']} · {j['released_at'][:10]}</span>
   </div>
   {status_line}
+  <div class="d-actions">
+    <a class="btn orig sm" href="{esc(share_url)}" target="_blank" rel="noopener"><span class="lang-zh">在原站查看原始条目</span><span class="lang-en">View the original entry</span> <span class="arr">↗</span></a>
+    <button class="btn ghost sm" type="button" data-copy="{esc(en_title)} — Claude Conjectures, Genome Gazing, {share_url}">{both("复制引用", "Copy citation")}</button>
+    <span class="orig-url">{esc(share_url)}</span>
+  </div>
   {ov_extra}
 </header>'''
 

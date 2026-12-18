@@ -21,7 +21,7 @@ SITE = {
         'lbl_approach': '验证路径', 'lbl_difficulty': '难度',
         'approach-wet': '以湿实验为主', 'approach-dry': '以数据分析为主', 'approach-both': '湿实验 + 数据分析',
         'difficulty-low': '低', 'difficulty-medium': '中', 'difficulty-high': '高',
-        'copied': '已复制', 'showing': '显示 {n} / {t} 条',
+        'copied': '已复制', 'showing': '显示 {n} / {t} 条', 'sorted-asc': '已按验证难度从低到高排序', 'sorted-desc': '已按验证难度从高到低排序',
     },
     'en': {
         'site_name': 'Genome Gazing',
@@ -42,7 +42,7 @@ SITE = {
         'lbl_approach': 'Validation route', 'lbl_difficulty': 'Difficulty',
         'approach-wet': 'Mainly wet lab', 'approach-dry': 'Mainly data analysis', 'approach-both': 'Wet lab + data analysis',
         'difficulty-low': 'Low', 'difficulty-medium': 'Medium', 'difficulty-high': 'High',
-        'copied': 'Copied', 'showing': 'Showing {n} of {t}',
+        'copied': 'Copied', 'showing': 'Showing {n} of {t}', 'sorted-asc': 'sorted by difficulty, low to high', 'sorted-desc': 'sorted by difficulty, high to low',
     },
 }
 
