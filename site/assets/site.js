@@ -70,7 +70,8 @@
     function loadFullText() {
       if (fullText || fullTextLoading) return;
       fullTextLoading = true;
-      fetch('../assets/search-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { fullText = j || {}; fullTextLoading = false; if (state.q) apply(); }).catch(function () { fullTextLoading = false; });
+      if (countEl) countEl.setAttribute('data-loading', '1');
+      fetch('../assets/search-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { fullText = j || {}; fullTextLoading = false; if (countEl) countEl.removeAttribute('data-loading'); if (state.q) apply(); }).catch(function () { fullTextLoading = false; if (countEl) countEl.removeAttribute('data-loading'); });
     }
     var countEl = document.getElementById('cat-count');
     var emptyEl = document.getElementById('cat-empty');
@@ -99,6 +100,7 @@
       });
       var fmt = (window.__UI && window.__UI[lang] && window.__UI[lang].showing) || '{n} / {t}';
       var txt = fmt.replace('{n}', shown).replace('{t}', cards.length);
+      if (state.q && !fullText && fullTextLoading) txt += (lang === 'zh' ? ' · 正在加载全文索引…' : ' · loading full-text index…');
       if (countEl) countEl.textContent = txt;
       var cm = document.getElementById('cat-count-m'); if (cm) cm.textContent = txt;
       if (emptyEl) emptyEl.hidden = shown !== 0;
@@ -135,6 +137,8 @@
       if (p.get('q')) { qInput.value = p.get('q'); state.q = p.get('q'); loadFullText(); }
     } catch (e) {}
     apply();
+    // warm the full-text index once the page is idle so the first keystroke feels instant
+    if ('requestIdleCallback' in window) { requestIdleCallback(function () { loadFullText(); }, { timeout: 2500 }); } else { setTimeout(loadFullText, 900); }
   }
 
   /* ---------- detail: scrollspy ---------- */

@@ -476,14 +476,24 @@ def build_catalog():
   <div class="tags">{tags}</div>
 </a>''')
     # full-text search index (loaded lazily by site.js on first keystroke)
+    def _clean(t):
+        return re.sub(r'\s+', ' ', t or '').strip()
     sidx = {}
     for c in ordered:
         cid = c['id']; d = CONT[cid]; b = PAGES[cid]['body']
-        zh = ' '.join([md_plain(d['title_zh']), md_plain(d['card_text_zh']), md_plain(d['card_short_zh']), d.get('background_zh', ''), d.get('interpretation_zh', ''), d.get('validation_zh', ''), ' '.join(md_plain(e.get(n, '')) for e in d.get('experiments', []) for n in ('name_zh', 'design_zh', 'readout_zh'))])
-        en = ' '.join([md_plain(b['title']), md_plain(b['card']['text']), md_plain(b['card']['short']), d.get('background_en', ''), d.get('interpretation_en', ''), d.get('validation_en', ''), ' '.join(md_plain(e.get(n, '')) for e in d.get('experiments', []) for n in ('name_en', 'design_en'))])
+        zh_parts = [md_plain(d.get('title_zh', '')), md_plain(d.get('card_text_zh', '')), md_plain(d.get('card_short_zh', '')), d.get('background_zh', ''), d.get('interpretation_zh', ''), d.get('validation_zh', '')]
+        zh_parts += [md_plain(e.get(k, '')) for e in d.get('experiments', []) for k in ('name_zh', 'design_zh', 'readout_zh', 'falsify_zh')]
+        en_parts = [md_plain(b['title']), md_plain(b['card']['text']), md_plain(b['card']['short']), d.get('background_en', ''), d.get('interpretation_en', ''), d.get('validation_en', '')]
+        en_parts += [md_plain(e.get(k, '')) for e in d.get('experiments', []) for k in ('name_en', 'design_en', 'readout_en', 'falsify_en')]
+        seen = set()
         for blk in b['blocks']:
-            if blk['label'] in ('summary', 'evidence') and not blk['label'] == 'references':
-                en += ' ' + md_plain(blk.get('markdown', '') or '') + ' ' + md_plain(blk.get('heading', '') or '')
+            if blk['label'] in ('summary', 'evidence'):
+                t = md_plain(blk.get('markdown', '') or '') + ' ' + md_plain(blk.get('heading', '') or '')
+                if t not in seen:
+                    seen.add(t); en_parts.append(t)
+        zh = _clean(' · '.join(x for x in zh_parts if x))
+        en = _clean(' · '.join(x for x in en_parts if x))
+        # drop duplicated long sentences between zh and en slots is unnecessary: they are different languages
         sidx[cid] = [zh, en]
     os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
     json.dump(sidx, open(os.path.join(OUT, 'assets', 'search-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
