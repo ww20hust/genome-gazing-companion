@@ -469,21 +469,33 @@ def build_catalog():
         search_en = ' '.join([md_plain(b['title']), md_plain(b['card']['text']), md_plain(b['card']['short']), topics, cid])
         search_zh = ' '.join([md_plain(d['title_zh']), md_plain(d['card_text_zh']), md_plain(d['card_short_zh']), topics])
         tags = status_pills(c, 'zh') + approach_pill(d) + diff_pill(d)
-        cards.append(f'''<a class="ccard" href="../c/{cid}/index.html" style="{ch_style(c)}" data-sec="{c['section']}" data-status="{st}" data-testing="{'1' if st=='testing' else '0'}" data-approach="{esc(d.get('approach','both'))}" data-search-en="{esc(search_en)}" data-search-zh="{esc(search_zh)}">
+        cards.append(f'''<a class="ccard" href="../c/{cid}/index.html" style="{ch_style(c)}" data-id="{cid}" data-sec="{c['section']}" data-status="{st}" data-testing="{'1' if st=='testing' else '0'}" data-approach="{esc(d.get('approach','both'))}" data-search-en="{esc(search_en)}" data-search-zh="{esc(search_zh)}">
   <div class="line"><span class="no">#{SEQ[cid]:03d}</span><span>{both(f"第 {ch['no']} 章", esc(ch['en']))}</span><span>· {cid}</span></div>
   <h3>{both(inline_md(d['title_zh']), inline_md(b['title']))}</h3>
   <p>{both(inline_md(d['card_text_zh']), inline_md(b['card']['text']))}</p>
   <div class="tags">{tags}</div>
 </a>''')
+    # full-text search index (loaded lazily by site.js on first keystroke)
+    sidx = {}
+    for c in ordered:
+        cid = c['id']; d = CONT[cid]; b = PAGES[cid]['body']
+        zh = ' '.join([md_plain(d['title_zh']), md_plain(d['card_text_zh']), md_plain(d['card_short_zh']), d.get('background_zh', ''), d.get('interpretation_zh', ''), d.get('validation_zh', ''), ' '.join(md_plain(e.get(n, '')) for e in d.get('experiments', []) for n in ('name_zh', 'design_zh', 'readout_zh'))])
+        en = ' '.join([md_plain(b['title']), md_plain(b['card']['text']), md_plain(b['card']['short']), d.get('background_en', ''), d.get('interpretation_en', ''), d.get('validation_en', ''), ' '.join(md_plain(e.get(n, '')) for e in d.get('experiments', []) for n in ('name_en', 'design_en'))])
+        for blk in b['blocks']:
+            if blk['label'] in ('summary', 'evidence') and not blk['label'] == 'references':
+                en += ' ' + md_plain(blk.get('markdown', '') or '') + ' ' + md_plain(blk.get('heading', '') or '')
+        sidx[cid] = [zh, en]
+    os.makedirs(os.path.join(OUT, 'assets'), exist_ok=True)
+    json.dump(sidx, open(os.path.join(OUT, 'assets', 'search-index.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     body = f'''<section class="page-head"><div class="wrap">
   <div class="crumbs"><a href="../index.html">{both("首页", "Home")}</a><span class="sep">/</span><span>{both("全部猜想", "All conjectures")}</span></div>
   <h1>{both("全部 270 条猜想", "All 270 conjectures")}</h1>
-  <p class="sub">{both("按章节、状态与验证路径筛选，或输入任意关键词——基因、物种、过程、蛋白名中英文皆可。按 <kbd>/</kbd> 快速聚焦搜索框。", "Filter by chapter, status and validation route, or type any keyword — gene, species, process or protein, in English or Chinese. Press <kbd>/</kbd> to jump to the search box.")}</p>
+  <p class="sub">{both("按章节、状态与验证路径筛选，或输入任意关键词——基因、物种、过程、蛋白名中英文皆可；搜索覆盖原文全文与研读正文。按 <kbd>/</kbd> 快速聚焦搜索框。", "Filter by chapter, status and validation route, or type any keyword — gene, species, process or protein, in English or Chinese. Search covers the full original text and the editorial dossiers. Press <kbd>/</kbd> to jump to the search box.")}</p>
 </div></section>
 <div class="filters" id="filters"><div class="wrap">
   <button class="filter-toggle" type="button" id="filter-toggle" aria-expanded="false" aria-controls="filters">{both("筛选与搜索", "Filter &amp; search")} <span aria-hidden="true">▾</span></button><span class="cat-count-m" id="cat-count-m" aria-hidden="true"></span>
   <div class="row"><span class="lab">{both("章节", "Chapter")}</span><div class="chips-scroll">{ch_chips}</div></div>
-  <div class="row opt"><span class="lab">{both("状态", "Status")}</span><div class="chips-scroll">{st_chips}</div><label class="search-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cat-q" type="search" autocomplete="off" data-ph-zh="搜索标题、主题、物种、基因…" data-ph-en="Search titles, topics, species, genes…" aria-label="搜索猜想 / Search conjectures"></label></div>
+  <div class="row opt"><span class="lab">{both("状态", "Status")}</span><div class="chips-scroll">{st_chips}</div><label class="search-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="cat-q" type="search" autocomplete="off" data-ph-zh="搜索标题、正文、物种、基因、实验…" data-ph-en="Search titles, text, species, genes, experiments…" aria-label="搜索猜想 / Search conjectures"></label></div>
   <div class="row opt"><span class="lab">{both("路径", "Route")}</span><div class="chips-scroll">{ap_chips}<button class="chip" type="button" id="cat-reset" style="margin-left:4px">{both("重置筛选", "Reset")}</button></div><span class="cat-count" id="cat-count" aria-live="polite"></span></div>
 </div></div>
 <section><div class="wrap">

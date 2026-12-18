@@ -66,6 +66,12 @@
   if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.ccard'));
     var state = { sec: 'all', status: 'all', approach: 'all', q: '' };
+    var fullText = null, fullTextLoading = false;
+    function loadFullText() {
+      if (fullText || fullTextLoading) return;
+      fullTextLoading = true;
+      fetch('../assets/search-index.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { fullText = j || {}; fullTextLoading = false; if (state.q) apply(); }).catch(function () { fullTextLoading = false; });
+    }
     var countEl = document.getElementById('cat-count');
     var emptyEl = document.getElementById('cat-empty');
     var qInput = document.getElementById('cat-q');
@@ -85,6 +91,8 @@
         if (state.approach !== 'all' && c.getAttribute('data-approach') !== state.approach) ok = false;
         if (ok && terms.length) {
           var hay = norm(c.getAttribute('data-search-en')) + ' ' + norm(c.getAttribute('data-search-zh'));
+          var id = c.getAttribute('data-id');
+          if (fullText && fullText[id]) hay += ' ' + norm(fullText[id][0]) + ' ' + norm(fullText[id][1]);
           ok = terms.every(function (t) { return hay.indexOf(t) !== -1; });
         }
         c.hidden = !ok; if (ok) shown++;
@@ -104,7 +112,10 @@
       });
     });
     var timer = null;
-    if (qInput) qInput.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { state.q = qInput.value; apply(); }, 90); });
+    if (qInput) {
+      qInput.addEventListener('focus', loadFullText);
+      qInput.addEventListener('input', function () { loadFullText(); clearTimeout(timer); timer = setTimeout(function () { state.q = qInput.value; apply(); }, 90); });
+    }
     var ft = document.getElementById('filter-toggle'), fbox = document.getElementById('filters');
     if (ft && fbox) ft.addEventListener('click', function () { var open = fbox.classList.toggle('open'); ft.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     var reset = document.getElementById('cat-reset');
@@ -121,7 +132,7 @@
       ['sec', 'status', 'approach'].forEach(function (k) {
         if (p.get(k)) { var b = document.querySelector('[data-filter="' + k + '"][data-val="' + p.get(k) + '"]'); if (b) b.click(); }
       });
-      if (p.get('q')) { qInput.value = p.get('q'); state.q = p.get('q'); }
+      if (p.get('q')) { qInput.value = p.get('q'); state.q = p.get('q'); loadFullText(); }
     } catch (e) {}
     apply();
   }
