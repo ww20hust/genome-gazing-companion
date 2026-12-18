@@ -31,7 +31,7 @@
 
 ```
 site/
-  index.html              首页：八条“染色体”色带一览 270 条猜想
+  index.html              首页：八章色带一览 270 条猜想
   catalog/index.html      全部猜想（筛选 + 搜索）
   c/<id>/index.html       ×270 条猜想研读页
   methods/index.html      方法与发布（数据、编辑方法、统计、局限、许可）

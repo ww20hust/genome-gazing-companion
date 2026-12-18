@@ -299,7 +299,7 @@ def page(root, active, title_zh, title_en, body, desc='', og_image='', og_path='
 
 # ----------------------------------------------------------------------------- home
 def build_idiogram(root):
-    """Signature element: 270 bands arranged into 8 chapter chromosomes."""
+    """Signature element: 270 bands arranged into eight chapter rows (a banded-karyotype motif, not real chromosomes)."""
     rows = []
     for ch in CHAPTERS:
         items = [c for c in ordered if c['section'] == ch['id']]
@@ -330,7 +330,7 @@ def build_idiogram(root):
   <span style="margin-left:auto">{both("每一条带 = 一条猜想，按目录顺序排列；悬停或聚焦查看标题，点击进入研读", "One band = one conjecture, in catalog order. Hover or focus for its title; click to open")}</span>
 </div>'''
     return f'''<section class="idiogram" aria-label="All 270 conjectures at a glance">
-  <div class="top"><h2>{both("八条染色体 · 270 条猜想一览", "Eight chromosomes, 270 conjectures at a glance")}</h2><span class="hint">{both("Catalog I · Genome Gazing 全目录", "The complete Catalog I · Genome Gazing")}</span></div>
+  <div class="top"><h2>{both("八章 · 270 条猜想一览", "Eight chapters, 270 conjectures at a glance")}</h2><span class="hint">{both("Catalog I · Genome Gazing 全目录", "The complete Catalog I · Genome Gazing")}</span></div>
   {''.join(rows)}
   {legend}
 </section>'''
@@ -396,12 +396,12 @@ def build_home():
   <div class="meta"><span class="pill finding"><i class="d" style="background:currentColor"></i>{both("已获实验支持", "Experimentally supported")}</span><span class="pill chap"><i class="d" style="background:currentColor"></i>{both(esc(ch['zh']), esc(ch['en']))}</span></div>
   <h3>{both(inline_md(d['title_zh']), inline_md(b['title']))}</h3>
   <p>{both(inline_md(d['card_text_zh']), inline_md(b['card']['text']))}</p>
-  <span class="go">{both("阅读研读与已验证的证据", "Read the dossier and the experimental evidence")} <span aria-hidden="true">→</span></span>
+  <span class="go">{both("阅读研读正文与实验证据", "Read the dossier and the experimental evidence")} <span aria-hidden="true">→</span></span>
 </a>'''
     f_sorted = sorted(findings, key=lambda c: (0 if c['id'] == '31' else 1, SEQ[c['id']]))
     feat_cards = fcard(f_sorted[0], big=True) + ''.join(fcard(c) for c in f_sorted[1:])
     findings_sec = f'''<section class="sec"><div class="wrap">
-  <div class="sec-head"><h2>{both("已经通过实验检验的四条", "Four that already passed the test")}</h2><span class="sub">{both("Anthropic 在 2026 年 10–12 月用无细胞实验验证了四条猜想，它们的状态由 conjecture 升为 finding。", "Between October and December 2026 Anthropic tested four conjectures in cell-free assays; their status was upgraded from conjecture to finding.")}</span><a class="more" href="catalog/index.html?status=supported">{both("在目录中查看", "See in catalog")} →</a></div>
+  <div class="sec-head"><h2>{both("已经通过实验检验的四条", "Four that already passed the test")}</h2><span class="sub">{both("Anthropic 在 2026 年 10–12 月通过无细胞体系、纯化酶与体外自剪接实验直接检验了四条猜想，它们的状态由 conjecture 升为 finding。", "Between October and December 2026 Anthropic tested four conjectures directly — with cell-free assays, purified enzymes and in-vitro self-splicing; their status was upgraded from conjecture to finding.")}</span><a class="more" href="catalog/index.html?status=supported">{both("在目录中查看", "See in catalog")} →</a></div>
   <div class="feature">{feat_cards}</div>
 </div></section>'''
 
@@ -418,7 +418,7 @@ def build_home():
             note = t_en.split('Test under way:')[-1].strip()
         tl.append(f'''<a class="trow" href="c/{cid}/index.html" style="{ch_style(c)}"><span class="no">#{SEQ[cid]:03d}</span><span class="tt">{both(inline_md(d['title_zh']), inline_md(b['title']))}</span><span class="who">{esc(who) if who else both("验证中", "being tested")}</span></a>''')
     testing_sec = f'''<section class="sec"><div class="wrap">
-  <div class="sec-head"><h2>{both("已被接棒：正在验证中的 18 条", "Picked up: 18 conjectures now being tested")}</h2><span class="sub">{both("原站标注“Being tested”的条目——已有实验室（包括 Anthropic 内部团队与多所大学）着手检验。点击查看我们的实验设计是否与之不谋而合。", "Entries the original site marks “Being tested” — labs including Anthropic’s own team and several universities have started work. Open them to compare our proposed designs.")}</span></div>
+  <div class="sec-head"><h2>{both("已有团队接手：正在验证中的 18 条", "Picked up: 18 conjectures now being tested")}</h2><span class="sub">{both("原站标注“Being tested”的条目——已有实验室（包括 Anthropic 内部团队与多所大学）着手检验。点击查看我们的实验设计是否与之不谋而合。", "Entries the original site marks “Being tested” — labs including Anthropic’s own team and several universities have started work. Open them to compare our proposed designs.")}</span></div>
   <div class="tlist">{''.join(tl)}</div>
 </div></section>'''
 
@@ -436,7 +436,7 @@ def build_home():
   <div class="foot"><span class="f">{both(f"含 {nf} 项发现 · {nt} 项验证中", f"{nf} finding{'s' if nf!=1 else ''} · {nt} being tested")}</span></div>
 </a>''')
     chapters_sec = f'''<section class="sec"><div class="wrap">
-  <div class="sec-head"><h2>{both("八章：从遗传密码到人类生物学", "Eight chapters, from the genetic code to human biology")}</h2><span class="sub">{both("目录按主题组织。每一章的颜色贯穿全站——染色体色带、卡片边线与标签都使用同一套色系。", "The catalog is organised by theme. Each chapter has one hue used throughout the site — on the chromosome bands, card edges and pills.")}</span></div>
+  <div class="sec-head"><h2>{both("八章：从遗传密码到人类生物学", "Eight chapters, from the genetic code to human biology")}</h2><span class="sub">{both("目录按主题组织。每一章的颜色贯穿全站——首页的章节色带、卡片边线与标签都使用同一套色系。", "The catalog is organised by theme. Each chapter has one hue used throughout the site — on the chapter bands above, the card edges and the pills.")}</span></div>
   <div class="chapters">{''.join(ch_cards)}</div>
 </div></section>'''
 
@@ -966,7 +966,7 @@ def build_about():
   <ul>
     <li><strong>忠实于原文。</strong>背景与解读中的事实、数字、物种名、基因名与数据来源均取自原站条目，参考文献沿用原站编号。</li>
     <li><strong>建议是建议。</strong>所有实验设计、难度评级与强弱判断均为编者的独立提议，文中明确区分“原作者说了什么”与“我们认为可以怎么做”。</li>
-    <li><strong>不回避弱点。</strong>每条解读者都专门讨论原站列出的局限与最严重的替代解释——“修饰还是重分配”“组装假象还是真实缺失”“相关性还是机制”。</li>
+    <li><strong>不回避弱点。</strong>每条解读都专门讨论原站列出的局限与最严重的替代解释——“修饰还是重分配”“组装假象还是真实缺失”“相关性还是机制”。</li>
     <li><strong>双语同源。</strong>中英文版本承载同样的信息与判断，中文不是逐句直译，而是同等的学术写作。</li>
     <li><strong>开放复用。</strong>原创编辑内容以 CC BY 4.0 发布，代码以 MIT 发布；原站内容版权归 Anthropic。</li>
   </ul>
