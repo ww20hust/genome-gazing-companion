@@ -1,0 +1,270 @@
+1	4	genetic-codes	conjecture	Some soil bacteria may read the glutamate codon GAA as a 23rd amino acid
+2	72	genetic-codes	conjecture	A natural tRNA encoded by soil viruses may decode five bases as one amino acid
+3	5	genetic-codes	conjecture	Genes of the alga Emiliania huxleyi may carry a modified base mainly on their sense strand
+4	29	genetic-codes	conjecture	Viral tRNAs with two anticodon-like loops may read 8–16 nucleotides as a single codon
+5	27	genetic-codes	conjecture	A wastewater phage may replace both adenine and thymine in its DNA with modified bases
+6	28	genetic-codes	conjecture	A landfill virus, and perhaps its clade, may replace most DNA adenine with an unidentified modified adenine
+7	30	genetic-codes	conjecture	Mitochondria of two marine protists may encode most prolines with four-base codons
+8	48	genetic-codes	conjecture	SR1 bacteria with a variant genetic code may carry genes that their bacterial hosts translate
+9	20	genetic-codes	conjecture	Ribosomes in amphipod testes may insert glutamine at several stop codons along certain mRNAs
+10	63	genetic-codes	conjecture	Bacterial tRNAs with D loops exceeding 100 nucleotides may form a family encoded near extra synthetases
+11	66	genetic-codes	conjecture	A fungal mitochondrial code may split normally synonymous codons AGU and AGC between serine and arginine
+12	67	genetic-codes	conjecture	Valine tRNAs may routinely skip stop codons to continue translation in some fungal mitochondria
+13	74	genetic-codes	conjecture	Ribosomes of Symbiodiniaceae algae may translate some retrotransposons by stepping back one base at stop codons
+14	81	genetic-codes	conjecture	A divergent aspartyl-tRNA synthetase may enable bacteria to translate a gene with 11–20 stop codons
+15	86	genetic-codes	conjecture	Amoebophrya-like protists may read some UAG stop codons as alanine and skip the next nucleotide
+16	89	genetic-codes	conjecture	Normally synonymous codons UGU and UGC may encode cysteine and tryptophan, respectively, in pygmy woodlouse mitochondria
+17	90	genetic-codes	conjecture	Some gut phages may use codon choice to space chemical marks along one DNA strand
+18	11	genetic-codes	conjecture	Some Bacteroides with a predicted defense cassette may bear an unidentified DNA modification at RGATCY sites
+19	109	genetic-codes	conjecture	Foraminifera may sense shortages of individual charged tRNAs through ribosomal frameshifts that produce dedicated zinc-finger proteins
+20	42	genetic-codes	conjecture	Some large phages may read the quadruplet CGGN as a single codon for leucine or glutamate
+21	118	genetic-codes	conjecture	Some soil virus tRNAs may read the stop codon UAG as part of a four-nucleotide codon
+22	119	genetic-codes	conjecture	DNA methylation in Naegleria amoebae may target gapped palindromes that span about one helical turn
+23	121	genetic-codes	conjecture	The mitochondria of some parasitoid wasps may read CU as a two-base codon for threonine
+24	126	genetic-codes	conjecture	Some tailed phages may modify specific DNA motifs using a radical SAM enzyme
+25	127	genetic-codes	conjecture	The lysine codons AAA and AAG may specify different forms of lysine in some soil bacteria
+26	132	genetic-codes	conjecture	Some giant DNA elements of lake bacteria may read the isoleucine codon AUA mostly as leucine
+27	165	genetic-codes	conjecture	Some soil bacteria may encode antisense RNAs that silence their own mistranslating tRNAs
+28	180	genetic-codes	conjecture	The threonine codon ACA may encode the noncanonical amino acid cysteate in some peat bacteria
+29	182	genetic-codes	conjecture	A freshwater giant virus may use two genetic codes with mutually exclusive stop codons
+30	191	genetic-codes	conjecture	Some inovirus-like phages may use their own tRNA to read a serine codon as glycine
+31	193	genetic-codes	conjecture	A few genes in some Bacteroidota may use the stop codon UGA to encode glycine
+32	199	genetic-codes	conjecture	Some archaea with extremely small genomes may translate the glutamine codon CAG mainly as glutamate
+33	200	genetic-codes	conjecture	Some viral tRNAs may conserve a second isoleucine anticodon sequence on an extra hairpin
+34	221	genetic-codes	conjecture	Bacterial mobile elements with one nearly guanine-free strand may acquire a modified guanine from phages
+35	222	genetic-codes	conjecture	Ribosomes may bypass hairpin inserts that interrupt conserved genes in a few marine SAR11 bacteria
+36	224	genetic-codes	conjecture	Mitochondrial ribosomes of foraminifer-like protists may bypass up to about 50 unspliced inserts in one gene
+37	246	genetic-codes	conjecture	An archaeal selenoprotein mRNA may obtain its selenocysteine insertion hairpin by pairing with a separate RNA
+38	255	genetic-codes	conjecture	Several branches of gut Gubaphages may carry a dense cytosine modification that largely spares GCA
+39	256	genetic-codes	conjecture	A family of nuclear-encoded repeat proteins may help mealybug mitochondrial ribosomes translate across frameshift mutations
+40	43	genetic-codes	conjecture+testing	A natural glycine tRNA may read four-base codons in an order of gut bacteria
+41	265	genetic-codes	conjecture	Some gut phages may encode an initiator tRNA that starts translation at the arginine codon AGG
+42	280	genetic-codes	conjecture	Some bacteria may use a homolog of phage PurZ to make 2-aminoadenine nucleotides for antiphage defense
+43	291	genetic-codes	conjecture	Some gut Clostridia may have lost release factor 1 and reassigned stop codon UAG to glutamate
+44	31	gene-editors	finding	A family of phage nucleases may use short RNA guides to cut DNA at 8-bp sites
+45	33	gene-editors	finding	Some stony corals may encode catalytically active homologs of the bacterial restriction enzyme Eco29kI
+46	44	gene-editors	conjecture	Long zinc-finger arrays in some giant viruses may direct fused nucleases to specific DNA sequences
+47	7	gene-editors	conjecture+testing	CRISPR-like arrays in diverse microbes may capture whole foreign genes
+48	6	gene-editors	conjecture	Short protein repeats may specify the DNA targets of some Dam-related methyltransferases in tailed phages
+49	37	gene-editors	conjecture	Wolbachia TALE-like proteins may cause targeted, heritable mutations in insect rRNA genes
+50	51	gene-editors	conjecture	Some phage GIY-YIG nucleases may recognize DNA through a code of two bases per protein repeat
+51	53	gene-editors	conjecture	In some brown algae, an EsV-1-7 repeat protein may direct meiotic crossovers to specific DNA sequences
+52	21	gene-editors	conjecture	Treble-clef zinc fingers of some bacterial genomic islands may read insertion sites segment by segment
+53	56	gene-editors	conjecture	Some bacterial proteins may recognize phage genes using tandem repeats that each match three codons
+54	58	gene-editors	conjecture	Some archaea may splice Cas12f tracrRNA to crRNA much as they join tRNA exons
+55	18	gene-editors	conjecture+testing	A sesame L1 retrotransposon may copy many host mRNAs into ribosomal DNA
+56	77	gene-editors	conjecture	Polintons, DNA viruses of a tunicate, may store antisense gene fragments in CRISPR-like arrays
+57	82	gene-editors	conjecture	Some phage and bacterial TIGR-Tas guides may recognize overlapping half-sites, and others may target protein-coding DNA
+58	84	gene-editors	conjecture	Hundreds of helical-repeat proteins may each specify one T-to-G change in a peat protist’s mitochondrial RNA
+59	23	gene-editors	conjecture	Some repeat proteins of Wolbachia and insects may recognize insect rRNA genes one base per repeat
+60	87	gene-editors	conjecture	An RNA-editing enzyme may have directed heritable mitochondrial DNA mutations in abaca and related bananas
+61	98	gene-editors	conjecture	Some phages and mobile elements may use host CRISPR guides to chemically modify their own DNA
+62	105	gene-editors	conjecture	A cyanobacterial CRISPR system may acquire spacers from foreign mRNA cleaved on translating ribosomes
+63	59	gene-editors	conjecture	Phage nuclease-like proteins may use tandem DUF7487 repeats to recognize a neighboring gene codon by codon
+64	108	gene-editors	conjecture	Some lake phages may encode part of a protein in CRISPR-like spacers copied from host chromosomes
+65	129	gene-editors	conjecture	The plasmid repressor Upf31 may methylate DNA at a fixed distance outside its binding site
+66	131	gene-editors	conjecture	Some mucosal bacteria may acquire CRISPR spacers even from the chromosomes of their animal hosts
+67	133	gene-editors	conjecture	Some mobile genes in marine plankton may partly encode their own insertion sites in TAL-like repeats
+68	134	gene-editors	conjecture	A green algal mobile element may target different DNA motifs depending on its last exon
+69	135	gene-editors	conjecture	Some insect Helitron transposases may recognize their transposon’s 5′ end through a modular code
+70	140	gene-editors	conjecture	Rare reverse transcriptase–Cas1 fusions lacking neighboring CRISPR arrays may insert whole genes between dif-like sites
+71	142	gene-editors	conjecture	A parasitic dinoflagellate may use the plant PPR code to select adenosines for mitochondrial RNA editing
+72	155	gene-editors	conjecture	The nuclear genomes of dinoflagellates may encode a native family of prokaryotic-type Argonautes
+73	168	gene-editors	conjecture+testing	Restriction-like nucleases may cut DNA at short palindromes in sponge, sea anemone, and catshark samples
+74	172	gene-editors	conjecture	A permuted group II ribozyme and its partner protein may nick plasmid DNA to initiate conjugation
+75	174	gene-editors	conjecture	Pseudouridine synthase fusion proteins may mediate site-specific G-to-C editing of chloroplast mRNAs in coral algae
+76	178	gene-editors	conjecture	Thousands of bacterial and archaeal proteins may bind DNA palindromes within their own coding sequences
+77	183	gene-editors	conjecture	CRISPR-associated transposons in Azospirillum, Endozoicomonas and a cyanobacterium may replace host DNA between two guide targets
+78	184	gene-editors	conjecture	The swamp guppy may make heritable A-to-G edits in the DNA of its SINE retrotransposons
+79	189	gene-editors	conjecture	CRISPR-like arrays inside phage TnpB/Cas12f-like genes may be translated as part of the protein
+80	201	gene-editors	conjecture	Some archaeal mobile elements may encode guide RNAs that direct TasR to their empty insertion sites
+81	218	gene-editors	conjecture	Some Bacillota prophages may direct host type III CRISPR systems against lytic transcripts of related phages
+82	225	gene-editors	conjecture	Resolvases, known for separating fused DNA circles, may also assemble gene cassette arrays in flavobacteria
+83	228	gene-editors	conjecture	A GIY-YIG nuclease with a sigma-54-like domain may promote length changes in bacterial simple sequence repeats
+84	230	gene-editors	conjecture	Some IS1380 transposons may use their own RNA to guide a DDE transposase to tRNA genes
+85	231	gene-editors	conjecture	A Y1 transposase may diversify cyanobacterial GUN4 sensor genes by triggering replacement of their 3′ ends
+86	234	gene-editors	conjecture	Some nucleases of gut bacteria may use two zinc-finger arrays to recognize conserved phage genes
+87	238	gene-editors	conjecture	Some CRISPR-Cas13a systems may use an inherited guide to detect Phycocordibacterales bacteria by their ribosomal RNA
+88	243	gene-editors	conjecture	Natural CRISPR arrays may acquire spacers from DNA made by the antiphage reverse transcriptase DRT2
+89	261	gene-editors	conjecture	Hypervariable box C/D snoRNA-like guides may target mRNAs of strain-variable genes in two marine algae
+90	264	gene-editors	conjecture	Phages may encode solitary restriction enzymes that target sites missing from their own genomes
+91	272	gene-editors	conjecture	Some array-less mycobacterial CRISPR systems may encode a guide RNA that targets their own plasmids
+92	274	gene-editors	conjecture	Eremothecium fungi may have domesticated the mobile-element nuclease Fanzor2 together with its guide RNA
+93	276	gene-editors	conjecture	A third variable nucleotide may let some VIPR guide RNAs pair with DNA without gaps
+94	282	gene-editors	conjecture	Cas12f-like phage proteins with a degenerate RuvC may cut DNA with a fused GIY-YIG domain
+95	283	gene-editors	conjecture	Nature has fused some Fanzors to nucleic acid-modifying enzymes, as labs do with Cas9
+96	284	gene-editors	conjecture	Some archaeal relatives of the RNA-guided DNA nuclease TnpB may instead cleave their host’s tRNAs
+97	287	gene-editors	conjecture	Unusually long CRISPR repeats in some bacteria may have a built-in tracrRNA for guiding Cas9
+98	1	splicing	conjecture	Some stalked ciliates may assemble codons by splicing arrays of tens to hundreds of 1- and 2-nucleotide exons
+99	46	splicing	conjecture	Trans-splicing may provide hundreds of unrelated proteins with signal peptides in acantharians or their symbionts
+100	2	splicing	conjecture	Frameshifted chloroplast genes in some Cladophora algae may yield in-frame mRNAs that lack the inserted nucleotides
+101	297	splicing	conjecture+testing	Spiders and horseshoe crabs may assemble BTB–zinc-finger mRNAs by trans-splicing exons from different chromosomes
+102	69	splicing	conjecture	The tRNA-splicing enzymes EndA and RtcB may also splice many mRNAs in Asgard archaea
+103	10	splicing	conjecture	Some soil protists may recode their mitochondrial RNA from U to G at hundreds of sites
+104	57	splicing	conjecture	An uncultured kinetoplastid may insert guanosine or inosine, not just uridine, into its mitochondrial mRNAs
+105	70	splicing	conjecture	A sea-floor euglenid may edit cytidine to uridine at about 90 conserved positions in nuclear rRNA
+106	83	splicing	conjecture	A prophage group I ribozyme lacking a 5′ exon may naturally circularize its downstream RNA
+107	85	splicing	conjecture	RNA of some toti-like viruses may enter the nucleus and acquire host exons by trans-splicing
+108	88	splicing	conjecture	A caddisfly may trans-splice noncoding RNAs onto mRNAs from many Z-linked genes, almost exclusively in males
+109	93	splicing	conjecture	Helical-repeat proteins of some testate amoebae may mark sites where editing adds adenosines to mitochondrial RNA
+110	97	splicing	conjecture	Nicks or labile bases in template-strand DNA may mark RNA editing sites in Filamoeba mitochondria
+111	99	splicing	conjecture	Nascent proteins of some dinoflagellates may influence which guanines are modified in their own mRNAs
+112	100	splicing	conjecture	Some double-stranded RNA viruses of plants may have introns that the host spliceosome removes
+113	101	splicing	conjecture	The parasite Toxoplasma gondii may lower its minimum intron length for splicing in early oocysts
+114	113	splicing	conjecture	The parasitic worm Neoechinorhynchus agilis may remove hairpin-forming introns from its mRNAs without the spliceosome
+115	17	splicing	conjecture	Paddle worms may trans-splice signal-peptide-like exons onto RNAs from genes on other chromosomes
+116	92	splicing	conjecture	Tandem arrays of one-codon exons may encode a variable segment in fungal proteins with the HET cell-death domain
+117	114	splicing	conjecture	A ciliate long noncoding RNA may donate a spliced leader and select some targets by base-pairing
+118	122	splicing	conjecture	Corals, some early-diverging fungi and social amoebae may use a third spliceosome to remove rare introns
+119	143	splicing	conjecture	Many Asgard archaea encode a permuted 5S rRNA that may be circularized after transcription
+120	144	splicing	conjecture	Intronless human HSP70 mRNAs may be trans-spliced onto transcripts of hundreds of distant genes
+121	148	splicing	conjecture	In some termite guts, a flagellate’s mRNAs may be edited mainly at adenosines followed by uridine
+122	150	splicing	conjecture	Group I intron-like elements may splice themselves onto fungal and protist RNAs and spread via retrotransposons
+123	157	splicing	conjecture	A deaminase secreted by some Colletotrichum fungi may edit the mRNA of walnut and other hosts
+124	169	splicing	conjecture	A herpesvirus of bichir fish may donate one exon to hundreds of host mRNAs by trans-splicing
+125	171	splicing	conjecture	A deaminase from the fungal pathogen Beauveria may edit fat-body mRNAs in infected fruit flies
+126	175	splicing	conjecture+testing	Some spliceosomal introns in fungi and protists may contain the RNA that catalyzes their own splicing
+127	186	splicing	conjecture	Some molds may cleave mRNAs at a seven-nucleotide motif and circularize the upstream fragments
+128	187	splicing	conjecture	A bacterial group II intron may join surface-protein exons transcribed from distant chromosomal sites
+129	202	splicing	conjecture	Some inserts in phage tRNA transcripts may be excised by a protein rather than a ribozyme
+130	213	splicing	conjecture	Hammerhead ribozymes from viruses or satellite RNAs may cleave the spliced leader of Euglena mRNAs
+131	226	splicing	conjecture	Some unlinked genes in a calcareous sponge may share 3′ coding exons by trans-splicing
+132	250	splicing	conjecture	Collodarian radiolarians may use the reading frame to target inherited premature stop codons for RNA editing
+133	260	splicing	conjecture	Some group II introns of Loki-type Asgard archaea may self-splice after a noncanonical 3′-terminal guanosine
+134	288	splicing	conjecture	The tyrosine tRNA intron of some archaea may guide pseudouridylation of its own tRNA precursor
+135	24	central-dogma	conjecture	A marine kinetoplastid may build some mitochondrial mRNAs from overlapping guide RNA templates rather than from genes
+136	26	central-dogma	conjecture	Human cells may religate and translate mRNAs cleaved by the antiviral enzyme RNase L
+137	40	central-dogma	conjecture	RNA editing of a green-algal endosymbiont’s mRNA may turn many stop-codon-rich transcripts into protein-coding mRNAs within marine plankton
+138	50	genome-rearrangement	conjecture+testing	Sea cucumbers may expand their genome’s coding capacity by assembling diverse receptors through somatic transposition
+139	49	genome-rearrangement	conjecture	Moth and butterfly chromosomes may be partly built by joining short fragments of other chromosomes
+140	52	genome-rearrangement	conjecture	Sharks and their relatives may delete CD3 genes in somatic cells by excising a piggyBac transposon
+141	9	genome-rearrangement	conjecture	A mouse gut bacterium may vary a surface protein by accurately copying dozens of stored templates
+142	296	genome-rearrangement	conjecture+testing	Widespread retrotransposition may have scattered conserved genes from ancestral linkage groups in several invertebrate lineages
+143	8	genome-rearrangement	conjecture	Lamprey antibody-producing cells may routinely lose heterozygosity from the antibody gene VLRB to the telomere
+144	12	genome-rearrangement	conjecture	A gut phage recombinase may shuffle nonidentical repeats within a gene
+145	19	genome-rearrangement	conjecture	A freshwater myxobacterium may restore dozens of interrupted kinase genes by precisely excising DNA elements
+146	54	genome-rearrangement	conjecture	Naidid worms may precisely excise DNA between direct repeats in nerve cells
+147	55	genome-rearrangement	conjecture	Gar cells may switch expression between two CD2-family genes by somatic DNA inversion
+148	15	genome-rearrangement	conjecture	Some genes in the marine alga Storeatula may evolve by shuffling exons only one codon long
+149	75	genome-rearrangement	conjecture	Megabase chromosome segments may be ordered differently in haploid and somatic cells of the placozoan Trichoplax
+150	78	genome-rearrangement	conjecture	Some giant phages may diversify a protein by copying stored DNA cassettes into its gene
+151	80	genome-rearrangement	conjecture	A brook lamprey may somatically rebuild incomplete immunoglobulin V-type genes from donor segments
+152	94	genome-rearrangement	conjecture	Incomplete genes in a pencil urchin may yield CUB domains with a variable, aromatic-rich face
+153	95	genome-rearrangement	conjecture	A diversity-generating retroelement in equid gut bacteria may rewrite entire peptide cores behind a conserved leader
+154	103	genome-rearrangement	conjecture	Some algae, protists, ferns, and conifers may have two additional SMC families that form a complex
+155	104	genome-rearrangement	conjecture+testing	Sea anemones may somatically assemble and diversify a split SRCR receptor gene using silent exon copies
+156	60	genome-rearrangement	conjecture	Bdelloid rotifers may precisely excise hundreds of DNA segments from the genome in most of their cells
+157	73	genome-rearrangement	conjecture	Several tarsonemid mites may restore reading frames by excising short transposon-like elements from somatic DNA
+158	115	genome-rearrangement	conjecture+testing	Ectocarpales brown seaweeds may shuffle receptor exons into new, heritable combinations at an intronic palindrome
+159	117	genome-rearrangement	conjecture	Fungal helicases encoded near chromosome ends may also contain the fold of tyrosine recombinases
+160	123	genome-rearrangement	conjecture	Pigeon lice may excise giant Crypton transposons from somatic DNA but retain them in sperm
+161	125	genome-rearrangement	conjecture	A marine ciliate may produce seasonal protein variants by shifting the boundaries of programmed DNA deletions
+162	128	genome-rearrangement	conjecture	A reverse transcriptase in gut Alistipes bacteria may mutate surface-protein genes by recopying their 3′ ends
+163	151	genome-rearrangement	conjecture	Some Patescibacteria may replicate their chromosomes with a family A DNA polymerase instead of DnaE
+164	153	genome-rearrangement	conjecture	Hypermutation of untranscribed DNA may have depleted TA dinucleotides across two-fifths of a diatom genome
+165	164	genome-rearrangement	conjecture	Oncaeid copepods may excise transposon-filled intron segments and even exons from within genes in somatic cells
+166	177	genome-rearrangement	conjecture	Beyond replication origins, GC skew may mark repeat arrays and alignment breaks in a gut bacterium
+167	198	genome-rearrangement	conjecture	Three genes controlling recombination hot spots in the fungus Neurospora may encode relatives of homing endonucleases
+168	232	genome-rearrangement	conjecture	Genomic imprinting may silence the maternal allele of dozens of genes in adult peanut leaves
+169	237	genome-rearrangement	conjecture	Weak selection or gene conversion may maintain a two-turn DNA sequence periodicity in some Bacteroidales
+170	266	genome-rearrangement	conjecture	Spacing between divergently transcribed bacterial genes may evolve preferentially by whole turns of the DNA helix
+171	34	mobile-dna	finding	Animal genomes contain inteins that may move between DNA polymerase genes of Polinton transposons
+172	45	mobile-dna	conjecture	Two proteins of some aquatic phages may pair residue by residue as long antiparallel strands
+173	110	mobile-dna	conjecture	Some gut Clostridia may acquire genes from other bacteria by reverse transcribing whole mRNAs
+174	39	mobile-dna	conjecture+testing	Some Mucorales molds may inherit a giant-virus-derived genome split into hundreds of small extrachromosomal DNAs
+175	298	mobile-dna	conjecture+testing	Many obelisks, viroid-like RNAs of bacteria, may have a stem-loop promoter within their Oblin-1 gene
+176	68	mobile-dna	conjecture	Some freshwater T4-like phages may supply their own 16S ribosomal RNA to host ribosomes
+177	120	mobile-dna	conjecture	Some uncultured DNA viruses may organize long stretches of their genomes in 7-bp steps
+178	138	mobile-dna	conjecture	A group I intron may persist solely as RNA by reverse splicing into a hypovirus genome
+179	141	mobile-dna	conjecture	Some ciliate LINE retrotransposons may cleave off telomere-capped chromosome ends to prime reverse transcription
+180	146	mobile-dna	conjecture	The sole DNA polymerase δ gene of Conidiobolus coronatus may reside on extrachromosomal DNA
+181	158	mobile-dna	conjecture	The mitochondria of some truffles and morels may have acquired capsid genes from tailed bacteriophages
+182	192	mobile-dna	conjecture	A ciliate LINE reverse transcriptase may assemble from two protein halves encoded by separately inserting elements
+183	204	mobile-dna	conjecture	Fruit flies may transcribe DNA from their resident Wolbachia bacteria and splice the resulting RNA
+184	206	mobile-dna	conjecture	A single mobile element may use separate integrases to insert into bacterial and DPANN archaeal chromosomes
+185	212	mobile-dna	conjecture	Maverick viruses integrated in hagfish chromosomes may encode a restriction enzyme that cuts the sequence GTNAC
+186	216	mobile-dna	conjecture	Two lineages of sediment RNA viruses may infect Asgard archaea, previously linked only to DNA viruses
+187	239	mobile-dna	conjecture	Some root bacteria may use T-DNAs tipped with telomere repeats to transform fungi in nature
+188	242	mobile-dna	conjecture	Patescibacteriota may harbor small, overlooked genetic elements that stack in tandem without encoding a recombinase
+189	245	mobile-dna	conjecture	Bacteria of many phyla may use an inherited phage terminase to transfer chromosomal fragments between cells
+190	247	mobile-dna	conjecture	Some cyanobacteria may harbor small hairpin-ended DNAs encoding both a DNA polymerase and a telomere resolvase
+191	254	mobile-dna	conjecture	Mortierellaceae soil fungi may inherit and transcribe the needle genes of a bacterial contractile injection system
+192	257	mobile-dna	conjecture	Many BEL/Pao retrotransposons may use RNA splicing to build their own reverse transcription primers
+193	258	mobile-dna	conjecture	Some algal RNA viruses may encode RNases that cut at trinucleotides their own genomes nearly lack
+194	262	mobile-dna	conjecture	A single histone octamer may bridge the ends of Sola1 transposons through a split nucleosome-positioning sequence
+195	277	mobile-dna	conjecture	Small DNA viruses in soil and peat may divide their genomes into hundreds of circular segments
+196	286	mobile-dna	conjecture	Horizontal transfer may have repeatedly moved multi-kilobase DNA segments between families of corals and anemones
+197	32	cellular-complexity	finding	The natural substrate of Escherichia coli’s second β-galactosidase, Ebg, may be galactosyl-hydroxylysine from collagen
+198	161	cellular-complexity	conjecture+testing	X11, an uncultured lineage from coastal mud, may branch between Asgard archaea and eukaryotes
+199	208	cellular-complexity	conjecture	Some bacteria may encode distant homologs of Orai, the calcium channel that activates T cells
+200	65	cellular-complexity	conjecture	Repeated RSEΦR motifs may mark linkers or protease cleavage sites in large proteins of Omnitrophales bacteria
+201	293	cellular-complexity	conjecture+testing	Eukaryote-like tubulins of a marine bacterium may fold without the chaperonin CCT
+202	294	cellular-complexity	conjecture+testing	Copepod proteins with mirrored cysteine spacing may fold into exceptionally long β-hairpins held by disulfide ladders
+203	295	cellular-complexity	conjecture+testing	Membrane proteins from bacteria lacking the signal recognition particle may still need it when heterologously expressed
+204	181	cellular-complexity	conjecture	A ciliate may have turned an aerobic bacterium into an organelle using an N-terminal targeting sequence
+205	76	cellular-complexity	conjecture	Some receptors of soil bacteria may recognize individual peptide residues through pockets that coevolve with them
+206	13	cellular-complexity	conjecture	Some bacteria may import the di-iron cofactor of their [FeFe]-hydrogenase instead of building it
+207	112	cellular-complexity	conjecture	Horse gut bacteria may use distinct DNA sequences to encode near-exact fragments of host antibodies
+208	136	cellular-complexity	conjecture	Some bacteria may iodinate specific tryptophan and phenylalanine residues in their proteins
+209	137	cellular-complexity	conjecture	Repeat proteins of some Asgard archaea may recognize short peptides encoded by neighboring genes
+210	139	cellular-complexity	conjecture	Xylose-extended O-glucosylation of EGF repeats, described only in animals, may also occur in acidobacteria
+211	145	cellular-complexity	conjecture	Pentatricopeptide-like repeats may couple RNA recognition to cyclic nucleotide signaling in some bacteria and archaea
+212	156	cellular-complexity	conjecture	The small noncoding RNA Arisong may form a ribonucleoprotein with a ubiquitin-conjugating enzyme homolog
+213	163	cellular-complexity	conjecture	Bacterial ligases that attach spermidine to small peptides may also modify proteins encoded by neighboring genes
+214	166	cellular-complexity	conjecture	Most mosses and some hornworts may have an inflammasome-like module in which an NLR-fused caspase cleaves gasdermin
+215	170	cellular-complexity	conjecture	A naturally split jelly-roll domain may enable one protein to bind dozens of exported bacterial proteins
+216	176	cellular-complexity	conjecture	Some archaeal Fic proteins may bind their own promoters through a small β-sheet domain
+217	188	cellular-complexity	conjecture	Peptide repeats in a Bifidobacterium protein family may pair by a one-to-one code, like DNA bases
+218	217	cellular-complexity	conjecture	Some land-plant proteins induced by microbes may be related to bacterial SLATT anti-phage proteins
+219	219	cellular-complexity	conjecture	The nitroplast, a nitrogen-fixing organelle, may import an algal methyltransferase to modify its ribosomal RNA
+220	223	cellular-complexity	conjecture	A deaminase of oomycetes and diatoms may contain a relative of the prokaryotic CRISPR sensor CARF
+221	269	cellular-complexity	conjecture	A protein encoded beside a sigma factor in diverse bacteria may be a miniature RNA polymerase
+222	270	cellular-complexity	conjecture	A deep-sea bacterium may load its contractile injection system with a histone H2A fusion protein
+223	275	cellular-complexity	conjecture	Some bacteria may use a U32 protein to bypass an O₂-requiring step of sterol synthesis
+224	278	cellular-complexity	conjecture	Bacterial defense proteins may use ADAR1-like domains to sense viral Z-DNA
+225	279	cellular-complexity	conjecture	The immunity-related GTPases of animals may descend from a protein family found in diverse bacteria
+226	22	animals-and-humans	conjecture+testing	Most olfactory receptors in sharks may belong to a largely overlooked GPR139-like family
+227	38	animals-and-humans	conjecture	Hummingbirds may have lost both MHC class I antigen presentation and CD8 T cells
+228	111	animals-and-humans	conjecture	Common hippos may make heavy-chain-only IgG antibodies that evolved independently of those in camelids
+229	25	animals-and-humans	conjecture	The human noncoding RNA LINC03112 may encode a peptide conserved across jawed vertebrates
+230	35	animals-and-humans	conjecture+testing	The common ancestor of sponges and cnidarians may have retained the histidine biosynthesis pathway
+231	79	animals-and-humans	conjecture	Some deep-sea bristlemouth fishes may inherit just one heavy-chain and one light-chain antibody gene, both preassembled
+232	14	animals-and-humans	conjecture	Unlike other mammals, some jerboas may lack gamma-delta T cells through loss of their receptor genes
+233	152	animals-and-humans	conjecture	De novo 3–4-bp duplications in human genomic hotspots may be predominantly maternal, unlike most germline mutations
+234	207	animals-and-humans	conjecture	An extra V-D-J locus in some sharks may encode a fifth T-cell receptor-like chain
+235	220	animals-and-humans	conjecture	The translated ORF cXnorep39 may be an extra retroviral gene retained by monkeys and possibly apes
+236	229	animals-and-humans	conjecture	Spadefoots and mustache toads may have lost BRCA1, a DNA repair gene essential in mice
+237	233	animals-and-humans	conjecture	Magnetic fields from neuronal currents may directly shift MRI phase during human sleep slow waves
+238	235	animals-and-humans	conjecture	Acariform mites may replicate their genomes without POLE1, the large subunit of DNA polymerase ε
+239	252	animals-and-humans	conjecture	Some pangolins and jerboas may have independently lost the widely conserved immune checkpoint receptor PD-1
+240	36	animals-and-humans	conjecture	Some bdelloid rotifers may make chorismate through a complete shikimate pathway encoded in their own genomes
+241	271	animals-and-humans	conjecture	Cnidarian relatives of excitatory ionotropic glutamate receptors may be ligand-gated potassium channels
+242	273	animals-and-humans	conjecture	Five inner-ear hair-cell genes that humans lack may have been lost together repeatedly in other mammals
+243	281	animals-and-humans	conjecture	A common human frameshift may reduce and shorten the long form of the muscle protein sarcalumenin
+244	289	animals-and-humans	conjecture	Lanternfishes and three other fish lineages may lack luteinizing hormone, the usual trigger of ovulation
+245	290	animals-and-humans	conjecture	Public samples of the mouse cancer line MC38 may derive from at least four unrelated tumors
+246	292	animals-and-humans	conjecture	Human ERFAD, a flavoprotein known for its role in protein degradation, may also brominate tryptophan
+247	300	mobile-dna	conjecture	The retrotransposon LINE-1 may copy mature egg piRNAs into the genomes of primates and guinea pigs
+248	301	gene-editors	conjecture	Bacterial DUF6261 proteins of unknown function may bind the tandem DNA repeats beside their genes
+249	302	genetic-codes	conjecture	The leucine codon UUA may serve as a fourth stop codon in a clade of myxobacteria
+250	303	gene-editors	conjecture	Some bacterial mobile elements may encode several RNA loops that each recognize a different insertion site
+251	304	splicing	conjecture	RNA edits made by ADAR may be inherited as DNA changes in some human retrocopies
+252	305	mobile-dna	conjecture	A retrocopy in paternally cloned ants may derive from maternal mRNA of another species
+253	306	splicing	conjecture	Split inteins in some phage ribonucleotide reductases may have N-terminal fragments of only 12 residues
+254	307	mobile-dna	conjecture	Rep fused to a family A DNA polymerase may initiate rolling-circle replication of mobile elements
+255	308	splicing	conjecture	Some microbial RNAs from marine sediment may be densely deaminated at both cytidines and adenosines
+256	310	cellular-complexity	conjecture	A genome-reduced bacterium with bioluminescence genes may be inherited by the luminous tunicate Pyrosoma atlanticum
+257	311	cellular-complexity	conjecture	Contractile injection systems of some bacteria may carry an RNA polymerase as cargo
+258	312	splicing	conjecture	Hundreds of single-gene RNAs in plankton may form an RNA genome tenfold larger than any known
+259	313	mobile-dna	conjecture	Thousands of protein families in some large T4-like phages may carry N-terminal head-targeting signals
+260	314	mobile-dna	conjecture	Some bacteria may coat segments of their own chromosomes with homologs of archaeal rod-virus capsid proteins
+261	315	cellular-complexity	conjecture	Some bacteria may encode a homolog of p52, the TFIIH subunit that anchors XPB in eukaryotes
+262	316	splicing	conjecture	A circularly permuted group II ribozyme may trans-splice itself onto RNAs of its Thermus host
+263	317	cellular-complexity	conjecture	Some Thoeris antiphage systems may cleave NAD+ with a homolog of the fungal cell-death domain HET
+264	318	gene-editors	conjecture	A marine alga may naturally fuse a DNA deaminase and uracil-DNA glycosylase to zinc fingers
+265	319	gene-editors	conjecture	Some animal transposases may use a single α-helix to read both DNA turns of a nucleosome
+266	320	gene-editors	conjecture	A small protein and its guide RNA may replace primase in some Bacteroidota mobile elements
+267	321	mobile-dna	conjecture	Telomerase protein and RNA genes may travel together on mobile elements and help build host telomeres
+268	322	splicing	conjecture	The cytokinesis protein MITD1 may promote motif-specific mRNA excision events in human cells
+269	323	gene-editors	conjecture	Some mobile elements of Desulfobulbales bacteria may be inserted by CRISPR-guided tyrosine recombinases
+270	324	mobile-dna	conjecture	Tetraneura aphids carry chromosomal cassettes whose RNA may enter the root cells of foxtail millet

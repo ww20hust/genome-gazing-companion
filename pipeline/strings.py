@@ -1,0 +1,78 @@
+# -*- coding: utf-8 -*-
+"""Bilingual interface strings and chapter metadata for the Genome Gazing companion site."""
+
+SITE = {
+    'zh': {
+        'site_name': '基因组凝望',
+        'site_sub': 'CLAUDE 猜想 · 研读档案',
+        'html_title': '基因组凝望 · Claude 猜想研读档案',
+        'nav_home': '首页', 'nav_catalog': '全部猜想', 'nav_methods': '方法与发布', 'nav_about': '关于本档案',
+        'switch': 'EN', 'switch_label': 'Switch to English',
+        'footer_blurb': '对 Anthropic“Claude Conjectures · Genome Gazing”（《基因组凝望》，2026 年 12 月）全部 270 条猜想的独立研读：逐条提供背景综述、证据解读与可操作的验证实验设计，并附英文原文的中文译介。',
+        'footer_read': '阅读', 'footer_sources': '来源与说明',
+        'footer_source': '猜想原文与技术图版：Claude Conjectures（conjectures.claude.com），© Anthropic PBC。',
+        'footer_paper': '技术论文：Yoon et al. 2026, “Scaling agentic discovery reveals anomalous biological phenomena”, Anthropic。',
+        'footer_editorial': '背景综述、证据解读与验证方案为本档案编者的独立撰写与提议，不代表 Anthropic 的观点，也未经同行评审。',
+        'footer_license': '本站代码以 MIT 许可发布；原创编辑内容以 CC BY 4.0 发布；原始猜想文本、图版与数据归 Anthropic 所有。',
+        'footer_catalog': '全部猜想', 'footer_findings': '已获实验支持', 'footer_testing': '正在验证中', 'footer_methods': '方法、数据与许可', 'footer_about': '关于本档案',
+        'copy_short': '基因组凝望 · 研读档案',
+        'st-conjecture': '待验证的猜想', 'st-testing': '正在验证中', 'st-finding': '已获实验支持',
+        'st-conjecture-full': '待验证的猜想', 'st-testing-full': '正在验证中', 'st-finding-full': '已获实验支持',
+        'lbl_approach': '验证路径', 'lbl_difficulty': '难度',
+        'approach-wet': '以湿实验为主', 'approach-dry': '以数据分析为主', 'approach-both': '湿实验 + 数据分析',
+        'difficulty-low': '低', 'difficulty-medium': '中', 'difficulty-high': '高',
+        'copied': '已复制', 'showing': '显示 {n} / {t} 条',
+    },
+    'en': {
+        'site_name': 'Genome Gazing',
+        'site_sub': 'CLAUDE CONJECTURES · READER’S COMPANION',
+        'html_title': 'Genome Gazing · Reader’s Companion to the Claude Conjectures',
+        'nav_home': 'Home', 'nav_catalog': 'All conjectures', 'nav_methods': 'Methods & release', 'nav_about': 'About',
+        'switch': '中文', 'switch_label': '切换到中文',
+        'footer_blurb': 'An independent reader’s companion to all 270 conjectures in Anthropic’s Claude Conjectures · Genome Gazing (December 2026): background briefings, close readings of the evidence, and actionable experimental designs for every entry, alongside a Chinese translation of the original record.',
+        'footer_read': 'Read', 'footer_sources': 'Sources & notes',
+        'footer_source': 'Original conjectures and figures: Claude Conjectures (conjectures.claude.com), © Anthropic PBC.',
+        'footer_paper': 'Technical paper: Yoon et al. 2026, “Scaling agentic discovery reveals anomalous biological phenomena”, Anthropic.',
+        'footer_editorial': 'Background briefings, evidence readings and validation proposals are independently written by the editors of this companion; they do not represent Anthropic and are not peer reviewed.',
+        'footer_license': 'Site code is released under MIT; original editorial content under CC BY 4.0; the original conjecture texts, figures and data belong to Anthropic.',
+        'footer_catalog': 'All conjectures', 'footer_findings': 'Experimentally supported', 'footer_testing': 'Being tested', 'footer_methods': 'Methods, data & licence', 'footer_about': 'About this companion',
+        'copy_short': 'Genome Gazing · Reader’s Companion',
+        'st-conjecture': 'Conjecture', 'st-testing': 'Being tested', 'st-finding': 'Finding',
+        'st-conjecture-full': 'Conjecture — awaiting experimental test', 'st-testing-full': 'Being tested — a group is working on it', 'st-finding-full': 'Finding — experimentally supported',
+        'lbl_approach': 'Validation route', 'lbl_difficulty': 'Difficulty',
+        'approach-wet': 'Mainly wet lab', 'approach-dry': 'Mainly data analysis', 'approach-both': 'Wet lab + data analysis',
+        'difficulty-low': 'Low', 'difficulty-medium': 'Medium', 'difficulty-high': 'High',
+        'copied': 'Copied', 'showing': 'Showing {n} of {t}',
+    },
+}
+
+# Chapter metadata. key -> color var, zh title, en title, zh blurb, en blurb
+CHAPTERS = [
+    {'id': 'genetic-codes', 'no': 1, 'ch': '--c1', 'en': 'New nucleotides and genetic codes', 'zh': '新的核苷酸与遗传密码',
+     'en_blurb': 'Modified bases, altered codons, expanded codes: life reading its own alphabet in unexpected ways.',
+     'zh_blurb': '修饰碱基、改变含义的密码子与被扩展的密码表：生命以意想不到的方式阅读自己的字母表。'},
+    {'id': 'gene-editors', 'no': 2, 'ch': '--c2', 'en': "Nature's gene editors", 'zh': '自然界的基因编辑器',
+     'en_blurb': 'RNA-guided nucleases, repeat-code readers and programmable enzymes that evolution built first.',
+     'zh_blurb': 'RNA 引导的核酸酶、重复序列“密码”识别蛋白，以及演化先于实验室造出的可编程酶。'},
+    {'id': 'splicing', 'no': 3, 'ch': '--c3', 'en': 'Novelties and oddities in splicing', 'zh': '剪接的新奇与异例',
+     'en_blurb': 'One- and two-nucleotide exons, trans-splicing across chromosomes, and RNA editing beyond the textbook.',
+     'zh_blurb': '一到两个核苷酸的微小外显子、跨染色体反式剪接，以及教科书之外的 RNA 编辑。'},
+    {'id': 'central-dogma', 'no': 4, 'ch': '--c4', 'en': 'Extensions of the central dogma', 'zh': '中心法则的延伸',
+     'en_blurb': 'Three conjectures that stretch what information flow from gene to protein can mean.',
+     'zh_blurb': '三条猜想，拓展了“从基因到蛋白质”这一信息流所能包含的含义。'},
+    {'id': 'genome-rearrangement', 'no': 5, 'ch': '--c5', 'en': 'Genome rearrangement and chromosome biology', 'zh': '基因组重排与染色体生物学',
+     'en_blurb': 'Somatic cutting and pasting, programmed deletions, and chromosomes that rebuild themselves.',
+     'zh_blurb': '体细胞里的剪切粘贴、程序性 DNA 删除，以及会重建自身的染色体。'},
+    {'id': 'mobile-dna', 'no': 6, 'ch': '--c6', 'en': 'Mobile DNA and gene transfer', 'zh': '移动 DNA 与基因转移',
+     'en_blurb': 'Obelisks, inteins, ring swarms, giant-virus genes in fungi: the fluid borders of genomes.',
+     'zh_blurb': '类病毒 RNA、内含肽、环状 DNA 群、真菌中的巨型病毒基因：基因组流动的边界。'},
+    {'id': 'cellular-complexity', 'no': 7, 'ch': '--c7', 'en': 'Origins of cellular complexity', 'zh': '细胞复杂性的起源',
+     'en_blurb': 'Folds, compartments and signalling borrowed across domains: how complex cells were put together.',
+     'zh_blurb': '跨域借用的折叠、区室与信号模块：复杂细胞是如何拼装起来的。'},
+    {'id': 'animals-and-humans', 'no': 8, 'ch': '--c8', 'en': 'Animal and human biology', 'zh': '动物与人类生物学',
+     'en_blurb': 'Shark smell receptors, lost immune genes, and unexpected biology in our own genomes.',
+     'zh_blurb': '鲨鱼的嗅觉受体、丢失的免疫基因，以及人类自身基因组中意想不到的生物学。'},
+]
+CH_BY_ID = {c['id']: c for c in CHAPTERS}
+
+STATUS_ORDER = ['finding', 'testing', 'conjecture']
